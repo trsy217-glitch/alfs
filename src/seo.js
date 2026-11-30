@@ -251,6 +251,9 @@ const returnPolicyLd = {
   merchantReturnDays: 7,
   returnMethod: 'https://schema.org/ReturnByMail',
   returnFees: 'https://schema.org/ReturnShippingFees',
+  // 반품 배송비를 구매자가 부담하는 정책이라 금액을 함께 적습니다.
+  // 단순 변심 반품 편도 3,000원(최초 배송비가 무료였던 주문은 왕복 6,000원) — 배송·교환·환불 정책 페이지와 같은 값.
+  returnShippingFeesAmount: { '@type': 'MonetaryAmount', value: '3000', currency: 'KRW' },
   merchantReturnLink: `${SITE_URL}/refund-policy`,
 }
 const shippingLd = (fee) => ({
@@ -418,7 +421,13 @@ const product = {
   alternateName: ['오륜 미네랄', 'Oryun Mineral'],
   description: `충북 보은 유디아미네랄이 어린 뽕잎과 누에를 원료로 만든 액상 미네랄. 원액을 물에 10~30배 희석해 마시는 기타가공품(일반식품), ${mineral.volume}.`,
   image: OG_IMAGE,
-  category: '기타가공품',
+  // 상품 분류는 Google 상품 분류(GPC)의 정식 경로로 적습니다.
+  // 한 단어짜리 한글 값('기타가공품')은 Google이 GPC로 읽어 'category 값이 잘못됨' 경고를 냅니다.
+  category: {
+    '@type': 'CategoryCode',
+    inCodeSet: 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+    codeValue: 'Food, Beverages & Tobacco > Beverages',
+  },
   size: mineral.volume,
   brand: { '@type': 'Brand', name: '오륜미네랄' },
   manufacturer: { '@type': 'Organization', name: '유디아미네랄', address: { '@type': 'PostalAddress', addressRegion: '충청북도', addressLocality: '보은군', addressCountry: 'KR' } },
@@ -436,6 +445,7 @@ const product = {
     hasMerchantReturnPolicy: returnPolicyLd,
   },
   additionalProperty: [
+    { '@type': 'PropertyValue', name: '식품유형', value: '기타가공품(일반식품)' },
     { '@type': 'PropertyValue', name: '내용량', value: mineral.volume },
     { '@type': 'PropertyValue', name: '섭취 방법', value: '원액을 물에 10~30배 희석' },
     { '@type': 'PropertyValue', name: '배송비', value: `기본 ${mineral.shippingFee.toLocaleString('ko-KR')}원 · ${mineral.freeShippingOver.toLocaleString('ko-KR')}원 이상 무료배송 · ${mineral.carrier}` },
