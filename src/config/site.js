@@ -128,6 +128,13 @@ export const channels = [
   },
 ]
 
+// ── 알프스거리 (알프스 공식 3D 쇼룸 거리) ──
+// 헤더·모바일 메뉴·홈 히어로·푸터의 바로가기 버튼이 모두 이 주소를 씁니다.
+export const street = {
+  label: '3D 알프스거리',
+  url: 'https://street.alfs.kr/',
+}
+
 // 상담 신청서 수신 주소 (선택).
 // Google Apps Script 웹앱 URL을 넣으면 신청 내용이 구글 시트로 저장됩니다. README 참고.
 // 비워 두면 '카카오톡으로 이어서 상담' + 이메일 보내기 방식으로 동작합니다.

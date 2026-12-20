@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { company, channels, product, won, delivery, servicePaymentNoticeFooter } from '../config/site.js'
+import { company, channels, product, won, delivery, servicePaymentNoticeFooter, street } from '../config/site.js'
 import { enzymeShipping } from '../config/enzyme.js'
 import { navItems } from './Header.jsx'
 import { asset } from '../lib/asset.js'
@@ -21,6 +21,7 @@ export default function Footer() {
             <h4>메뉴</h4>
             <ul>
               {navItems.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}
+              <li><a href={street.url} target="_blank" rel="noopener noreferrer">{street.label} <span aria-hidden="true">↗</span></a></li>
               <li><Link to="/mineral-guide">미네랄 고르는 법</Link></li>
               <li><Link to="/contact">상담 신청</Link></li>
             </ul>

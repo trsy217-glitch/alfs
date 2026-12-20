@@ -1310,3 +1310,18 @@ ol.howto { padding: 0; }
 .pay-result--err .pay-result__state { color: #A33A2B; }
 .pay-result--wait .pay-result__state { color: #8A6A1F; }
 @media (max-width: 560px) { .pay-result { padding: 18px; } }
+
+/* ═══════════ 알프스거리 (3D 쇼룸 거리 · street.alfs.kr) 바로가기 ═══════════ */
+/* PC 헤더 메뉴: 오디(berry) 퍼플 알약으로 눈에 띄게 */
+.nav a.nav__street { display: inline-flex; align-items: center; gap: 3px; background: var(--berry); color: var(--silk); }
+.nav a.nav__street:hover { background: var(--berry-2); color: var(--silk); }
+.nav__ext { font-size: 0.78em; line-height: 1; opacity: 0.92; }
+/* 모바일 드로어 메뉴 */
+.drawer a.navlink--street { display: flex; align-items: center; gap: 8px; color: var(--berry); }
+.drawer a.navlink--street:hover, .drawer a.navlink--street:focus-visible { color: var(--berry-2); }
+.drawer a.navlink--street .navlink__ext { font-size: 1.1rem; font-weight: 700; line-height: 1; }
+/* 홈 히어로 버튼 */
+.hero__cta { margin-top: -8px; }
+.hero__street { box-shadow: 0 18px 36px -18px rgba(31, 77, 52, 0.65); }
+.hero__street span { font-size: 0.85em; line-height: 1; opacity: 0.9; }
+@media (max-width: 640px) { .hero__street { width: 100%; } }

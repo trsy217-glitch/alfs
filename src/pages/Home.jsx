@@ -4,7 +4,7 @@ import EngineLoop, { engineSteps } from '../components/EngineLoop.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import BuyBox from '../components/BuyBox.jsx'
 import { asset } from '../lib/asset.js'
-import { servicePaymentNoticeFooter } from '../config/site.js'
+import { servicePaymentNoticeFooter, street } from '../config/site.js'
 
 const lanes = [
   {
@@ -52,6 +52,11 @@ export default function Home() {
             <p className="hero__lead">
               알프스는 제품 발굴부터 콘텐츠·체험·판매·재구매까지, 상품이 시장에 안착하는 시스템을 만드는 웰니스 유통 회사입니다.
             </p>
+            <div className="btn-row hero__cta">
+              <a className="btn btn--primary hero__street" href={street.url} target="_blank" rel="noopener noreferrer">
+                {street.label} 둘러보기<span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
         <div className="wordmark" aria-hidden="true">ALFS</div>

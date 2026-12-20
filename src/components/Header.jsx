@@ -4,6 +4,7 @@ import { MenuIcon, CloseIcon } from './Icons.jsx'
 import { useConsult } from './consult.js'
 import { useDiagEmail, emailSession } from '../lib/store.js'
 import { asset } from '../lib/asset.js'
+import { street } from '../config/site.js'
 
 export const navItems = [
   { to: '/company', label: '회사 소개' },
@@ -39,6 +40,10 @@ export default function Header() {
             {navItems.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === '/diagnosis'}>{n.label}</NavLink>
             ))}
+            {/* 알프스거리(3D 쇼룸 거리) — 새 창에서 엽니다 */}
+            <a className="nav__street" href={street.url} target="_blank" rel="noopener noreferrer" title={`${street.label} (새 창에서 열림)`}>
+              알프스거리<span className="nav__ext" aria-hidden="true">↗</span>
+            </a>
           </nav>
           <div className="header__actions">
             {email
@@ -56,6 +61,9 @@ export default function Header() {
         {navItems.map((n) => (
           <NavLink key={n.to} to={n.to} end={n.to === '/diagnosis'} className="navlink" tabIndex={t}>{n.label}</NavLink>
         ))}
+        <a className="navlink navlink--street" href={street.url} target="_blank" rel="noopener noreferrer" tabIndex={t} onClick={() => setMenu(false)}>
+          {street.label}<span className="navlink__ext" aria-hidden="true">↗</span>
+        </a>
         <NavLink to="/contact" className="navlink" tabIndex={t}>상담 신청</NavLink>
         {email
           ? <NavLink to="/my" className="navlink" tabIndex={t}>내 진단 기록</NavLink>
