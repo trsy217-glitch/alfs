@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-41B0GXRYBB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-41B0GXRYBB');
+</script>
+
 <meta name="theme-color" content="#0C0C0E">
 <title>무료 가게 진단 | 옆 가게만 잘되는 이유, 5분이면 나옵니다 — 알프스</title>
 <meta name="description" content="업종을 고르고 질문 6묶음에 짧게 답하면 강점·없는 것·보완할 것·실행 계획이 정리된 진단표가 나옵니다. 알프스 무료 가게 진단.">
@@ -352,24 +361,6 @@ p{word-break:keep-all}
 .form-actions{display:flex;gap:10px;flex:none}
 .form-actions .btn{height:52px;padding:0 30px}
 
-/* ───────── 안내 모달 ───────── */
-.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal[hidden]{display:none}
-.modal-backdrop{position:absolute;inset:0;background:rgba(5,5,7,.8)}
-.modal-panel{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--sub);border:1px solid rgba(184,155,106,.55);padding:clamp(24px,4vw,40px)}
-.modal-panel:focus{outline:none}
-.modal-kicker{font-size:12.5px;font-weight:600;letter-spacing:.03em;color:var(--bronze)}
-.modal-panel h2{margin-top:10px;font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.3;letter-spacing:-.025em;font-weight:700}
-.modal-desc{margin-top:14px;font-size:14.5px;line-height:1.72;color:var(--dim)}
-.modal-desc strong{color:var(--ivory);font-weight:600}
-.modal-next{margin-top:22px;padding:16px 18px;border:1px solid var(--line);background:var(--bg)}
-.modal-next span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--faint)}
-.modal-next b{display:block;margin-top:4px;font-size:15px;font-weight:600}
-.modal-next p{margin-top:4px;font-size:13px;line-height:1.6;color:var(--dim)}
-.modal-pick{margin-top:14px;font-size:13px;color:var(--dim)}
-.modal-actions{display:flex;gap:10px;margin-top:26px}
-.modal-actions .btn{height:50px;padding:0 22px;font-size:14.5px}
-
 /* ───────── 터치 기기: 틸트 대신 프레스 피드백 ───────── */
 @media (hover:none),(pointer:coarse){
   [data-tilt]{transform:none !important;will-change:auto}
@@ -424,8 +415,6 @@ p{word-break:keep-all}
   .form-foot{flex-direction:column-reverse;align-items:stretch;gap:16px}
   .form-actions{width:100%}
   .form-actions .btn{flex:1 1 0;padding:0 12px}
-  .modal-actions{flex-direction:column-reverse}
-  .modal-actions .btn{width:100%}
   .btn{height:52px;padding:0 24px;font-size:15px}
   .hero-cta .btn{width:100%;max-width:360px}
   .cta-band .btn{width:100%;max-width:360px}
@@ -705,27 +694,6 @@ p{word-break:keep-all}
     <p>© 2026 알프스(AL.F.S). All rights reserved.</p>
   </div>
 </footer>
-
-<!-- ═══════════ 2단계 안내 모달 ═══════════ -->
-<div class="modal" id="nextModal" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
-    <p class="modal-kicker">2단계 미리보기 · 구조 점수</p>
-    <h2 id="modalTitle">여기까지가 디자인 시안입니다</h2>
-    <p class="modal-desc" id="modalDesc">이 페이지는 디자인 시안이라 <strong>2~6단계의 실제 채점·이메일 발송·PDF 발급은 기존 alfs.kr/diagnosis 백엔드 연동 후</strong>에 작동합니다. 1단계 답변은 이 브라우저에만 임시 저장되었습니다.</p>
-    <p class="modal-pick" id="modalPick"></p>
-    <div class="modal-next">
-      <span>다음 단계</span>
-      <b>2 · 구조 점수</b>
-      <p>팔수록 남는 구조인지 7가지로 봅니다. 가장 가까운 답을 고릅니다.</p>
-    </div>
-    <div class="modal-actions">
-      <a class="btn btn-primary" href="/diagnosis/new" target="_blank" rel="noopener">진단 설문 계속하기 (2~6단계)</a>
-      <button class="btn btn-ghost" type="button" data-close>닫기</button>
-    </div>
-  </div>
-</div>
-
 
 <script>
 (function(){
@@ -1411,17 +1379,15 @@ p{word-break:keep-all}
     '클래스·공방·커뮤니티 공간': { q1: '재수강으로 이어지는 비율은 어느 정도인가요?', q2: '굿즈·음료 판매가 있나요?', idea: '클래스 체험 + 미네랄 시음 연계' }
   };
 
-  /* ═════════════ 뷰 전환 / 폼 / 모달 ═════════════ */
+  /* ═════════════ 뷰 전환 / 폼 ═════════════ */
   var viewIntro = $('#view-intro');
   var viewStep = $('#view-step1');
   var headCta = $('#headCta');
-  var modal = $('#nextModal');
   var form = $('#diagForm');
   var fieldIndustry = $('#fieldIndustry');
   var errIndustry = $('#errIndustry');
   var shopName = $('#shopName');
   var shopArea = $('#shopArea');
-  var lastFocus = null;
 
   function syncChoiceStates(){
     $$('.opt, .seg label', form).forEach(function(lab){
@@ -1544,23 +1510,6 @@ p{word-break:keep-all}
     });
   });
 
-  /* ── 다음 → 안내 모달 ── */
-  function openModal(){
-    lastFocus = document.activeElement;
-    var data = readForm();
-    var pick = $('#modalPick');
-    pick.textContent = '1단계 저장됨 · 업종: ' + data.industry + (data.shopType ? ' · ' + data.shopType : '');
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    var panel = modal.querySelector('.modal-panel');
-    if(panel){ panel.focus(); }
-  }
-  function closeModal(){
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
-  }
-
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var ind = form.querySelector('input[name="industry"]:checked');
@@ -1598,22 +1547,6 @@ p{word-break:keep-all}
     try { localStorage.setItem('alfs_diag_draft_v1', JSON.stringify({ answers: answers, step: 1 })); } catch(e){}
     location.href = '/diagnosis/new';   // 기존 엔진: 2단계(구조 점수)부터 이어서 시작
   }
-
-  $$('[data-close]', modal).forEach(function(el){
-    el.addEventListener('click', closeModal);
-  });
-
-  document.addEventListener('keydown', function(e){
-    if(modal.hidden){ return; }
-    if(e.key === 'Escape'){ closeModal(); return; }
-    if(e.key === 'Tab'){
-      var f = modal.querySelectorAll('a[href], button:not([disabled])');
-      if(!f.length){ return; }
-      var first = f[0], last = f[f.length - 1];
-      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-    }
-  });
 
   /* ═════════════ v3: 전역 마우스 추적 발광 (앰비언트 + 요소별 스페큘러) ═════════════ */
   function initGlobalGlow(){
