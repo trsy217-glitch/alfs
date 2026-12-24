@@ -1,10 +1,9 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ConsultSheet from './components/ConsultSheet.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
-import Home from './pages/Home.jsx'
 import Company from './pages/Company.jsx'
 import Product from './pages/Product.jsx'
 import EnzymeTab from './pages/EnzymeTab.jsx'
@@ -24,8 +23,15 @@ import PaymentSuccess from './pages/PaymentSuccess.jsx'
 import PaymentFail from './pages/PaymentFail.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 
+// 홈(개편 시안 v14)과 무료 가게 진단 소개(리디자인 시안 v7)는 정적 HTML 로 서빙합니다.
+// (public/rollout → scripts/rollout.mjs 가 빌드 때 dist/index.html · dist/diagnosis.html 로 넣습니다)
+// 다른 화면에서 클라이언트 라우터로 이 주소에 들어오면, 그 정적 문서를 새로 불러옵니다.
+function StaticPage({ to }) {
+  useEffect(() => { window.location.replace(to) }, [to])
+  return null
+}
+
 // 무거운 화면(진단·영상 만들기)은 들어갈 때만 불러옵니다 → 첫 화면이 빨리 뜸
-const Diagnosis = lazy(() => import('./pages/Diagnosis.jsx'))
 const DiagnosisNew = lazy(() => import('./pages/DiagnosisNew.jsx'))
 const DiagnosisResult = lazy(() => import('./pages/DiagnosisResult.jsx'))
 const MyDiagnoses = lazy(() => import('./pages/MyDiagnoses.jsx'))
@@ -60,7 +66,7 @@ export default function App() {
         <Suspense fallback={<div className="page-loading" role="status">불러오는 중…</div>}>
         <Routes>
           <Route path="/stock" element={<StockApp />} />
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<StaticPage to="/" />} />
           <Route path="/company" element={<Company />} />
           {/* 유통 페이지는 회사 소개로 통합 — 예전 주소와 /about 은 회사 소개로 모읍니다 */}
           <Route path="/distribution" element={<Navigate to="/company" replace />} />
@@ -84,7 +90,7 @@ export default function App() {
           <Route path="/ai-marketing" element={<AiMarketing />} />
           <Route path="/partner" element={<Partner />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/diagnosis" element={<Diagnosis />} />
+          <Route path="/diagnosis" element={<StaticPage to="/diagnosis" />} />
           <Route path="/login" element={<Login />} />
           <Route path="/video-maker" element={<VideoMaker />} />
           <Route path="/diagnosis/new" element={<DiagnosisNew />} />
