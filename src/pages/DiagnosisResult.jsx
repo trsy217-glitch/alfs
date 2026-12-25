@@ -175,11 +175,10 @@ export default function DiagnosisResult() {
         <div className="result-next">
           <div>
             <h2>내 매장 개선방향 상담</h2>
-            <p className="muted">결과를 내려받아 상담 때 보여 주시면, 이 진단을 기준으로 개선 방향을 바로 이야기할 수 있어요.</p>
+            <p className="muted">진단 결과를 보고 궁금한 점이나 어디부터 손대면 좋을지 편하게 문의해 주세요.</p>
           </div>
           <div className="btn-row">
             <button className="btn btn--primary" onClick={consult.open}>내 매장 개선방향 상담받기</button>
-            {row.result.help.map((h) => <Link key={h.title} to={h.to} className="btn btn--ghost">{h.title}</Link>)}
           </div>
         </div>
 
