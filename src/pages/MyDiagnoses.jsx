@@ -75,7 +75,7 @@ function CloudHistory({ initialEmail = '' }) {
     const em = email.trim()
     if (!emailOk(em)) { setMsgKind('err'); setMsg('이메일 주소를 정확히 입력해 주세요.'); return }
     if (code.length !== 6) { setMsgKind('err'); setMsg('이메일로 받은 6자리 인증코드를 입력해 주세요.'); return }
-    setVerifying(true); setMsg(''); setMsgKind('')
+    setVerifying(true); setMsg(''); setMsgKind(''); setRows(null)
     try {
       const r = await postAuth({ action: 'verifyCode', email: em, code })
       if (r.ok) {
