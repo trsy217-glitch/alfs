@@ -25,6 +25,8 @@ const whenOf = (p) => WHEN[p] || ''
 const BADGE_NAME = [
   [/네이버\s*플레이스|스마트\s*플레이스/, '스마트플레이스'],
   [/차별점|가게만의 이유/, '차별점'],
+  [/SNS.*(멈춰|멈췄)/, 'SNS 운영 멈춤'],
+  [/SNS.*(간격|업로드)/, 'SNS 업로드 간격'],
   [/SNS/, 'SNS 운영'],
   [/원데이/, '원데이 참여'],
   [/사진·글/, '사진·글'],
@@ -89,7 +91,13 @@ function shortBadge(text) {
   if (paren && /없/.test(t)) return `${paren[1].trim()} 없음`
   if (/없습니다[.。]?$/.test(t)) return `${badgeNoun(t)} 없음`
   if (/않았?습니다[.。]?$/.test(t)) return badgeNoun(t)
-  return clipWords(t.replace(/[.。]+$/, ''), 16)
+  const plain = t.replace(/[.。]+$/, '')
+  // 서술문 약점은 카드 배지 폭에 맞게, 길면 핵심 명사로 줄입니다.
+  if (plain.length > 14) {
+    const named = BADGE_NAME.find(([re]) => re.test(t))
+    if (named) return named[1]
+  }
+  return clipWords(plain, 16)
 }
 
 // 실행 항목 문장을 스트립에 들어갈 짧은 한 줄로. 흔한 문장은 행동구로 매핑하고,
