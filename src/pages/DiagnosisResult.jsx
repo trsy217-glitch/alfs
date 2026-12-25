@@ -145,6 +145,15 @@ export default function DiagnosisResult() {
                 </button>
               </div>
             </form>
+            <details className="diag-privacy-details">
+              <summary>진단 정보 수집 및 이용 안내</summary>
+              <div className="diag-privacy-details__body">
+                <p>본 진단은 매장의 온라인 노출 상태와 신규 고객 확보 환경을 점검하고, 개선 방향을 제공하기 위해 운영됩니다.</p>
+                <p>입력하신 정보는 진단 결과 산출 및 서비스 운영·품질 확인 목적으로 활용되며, 서비스 관리자도 개별 응답을 확인할 수 있습니다.</p>
+                <p>진단 결과 확인을 위한 이메일은 결과 제공 및 향후 재진단 시 이전 결과와 비교하는 데 활용됩니다.</p>
+                <p>상담·안내는 직접 요청하신 경우에만 진행됩니다.</p>
+              </div>
+            </details>
             <p className="muted mt-m" style={{ fontSize: '0.85rem' }}>진단 결과는 이 브라우저에 저장됩니다. 브라우저 기록을 지우면 결과도 사라집니다.</p>
           </div>
         </div>

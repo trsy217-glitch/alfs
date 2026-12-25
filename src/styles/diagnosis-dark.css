@@ -255,6 +255,25 @@ body.diag-dark { background: #0C0C0E; color: #EAE6DF; }
 .diag-shell .diag-lock .form { gap: 18px; margin-top: 24px; }
 .diag-shell .diag-lock .form .btn { width: 100%; min-height: 54px; }
 .diag-shell .diag-lock .field .err { margin-top: 8px; }
+/* 이메일 게이트 접이식 개인정보 안내 */
+.diag-shell .diag-privacy-details {
+  margin-top: 18px; border: 1px solid var(--dg-line); background: rgba(234, 230, 223, .04);
+  padding: 0 16px; color: rgba(234, 230, 223, .72);
+}
+.diag-shell .diag-privacy-details summary {
+  position: relative; padding: 13px 26px 13px 0; cursor: pointer; list-style: none;
+  font-size: 13.5px; font-weight: 600; color: rgba(234, 230, 223, .86); letter-spacing: -.01em;
+}
+.diag-shell .diag-privacy-details summary::-webkit-details-marker { display: none; }
+.diag-shell .diag-privacy-details summary::after {
+  content: '+'; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  color: var(--dg-bronze-hi); font-size: 17px; font-weight: 400; line-height: 1;
+}
+.diag-shell .diag-privacy-details[open] summary { border-bottom: 1px solid var(--dg-line-soft); }
+.diag-shell .diag-privacy-details[open] summary::after { content: '\2212'; }
+.diag-shell .diag-privacy-details__body { padding: 12px 0 14px; }
+.diag-shell .diag-privacy-details__body p { margin: 0 0 7px; color: rgba(234, 230, 223, .72); font-size: 12.5px; line-height: 1.7; }
+.diag-shell .diag-privacy-details__body p:last-child { margin-bottom: 0; }
 
 /* ───────────────── 결과: 리포트 ───────────────── */
 .diag-shell .result-page { padding: clamp(26px, 3.4vw, 48px) 0 clamp(64px, 8vw, 96px); }
