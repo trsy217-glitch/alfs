@@ -4,6 +4,12 @@ async function capture(el) {
   await document.fonts?.ready
   el.classList.add('is-capturing')
   el.setAttribute('data-capture', '1')
+  // html2canvas 는 글자 기준선(baseline)을 body 의 line-height 로 계산합니다.
+  // 본문 line-height(1.65)가 크면 큰 숫자(점수)가 아래로 밀려 다른 글자와 겹치므로,
+  // 캡처하는 동안만 body line-height 를 낮춰 기준선을 맞춥니다. (진단 화면은 .diag-shell 이
+  // 자기 line-height 를 따로 갖고 있어 화면 배치는 바뀌지 않습니다)
+  const prevLineHeight = document.body.style.lineHeight
+  document.body.style.lineHeight = '0.6'
   try {
     // 캡처는 900px 폭의 복제 문서에서 그려지므로, 끊을 지점(블록 시작 위치)도 그 복제본에서 잽니다.
     let marks = []
@@ -20,6 +26,7 @@ async function capture(el) {
     })
     return { canvas, breaks: marks.map((m) => Math.round(m * canvas.height)) }
   } finally {
+    document.body.style.lineHeight = prevLineHeight
     el.classList.remove('is-capturing')
     el.removeAttribute('data-capture')
   }

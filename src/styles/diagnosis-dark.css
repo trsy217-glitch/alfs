@@ -799,6 +799,7 @@ body.diag-dark .sheet__more { color: #C9AC7C; text-decoration: underline; text-u
   .diag-shell .d2-badge__legend { font-size: 9.5px; }
   .diag-shell .d2-mid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; margin-top: 16px; }
   .diag-shell .d2-radar { padding: 16px 14px 14px; border-radius: 28px; }
+  .diag-shell .d2-radar__svg { max-width: 330px; margin: 4px auto 0; }
   .diag-shell .d2-radar__head { padding: 0 6px; }
   .diag-shell .d2-radar__head span:first-child { font-size: 13px; }
   .diag-shell .d2-radar__head span:last-child { font-size: 10px; }
