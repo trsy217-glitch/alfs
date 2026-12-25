@@ -1545,6 +1545,7 @@ p{word-break:keep-all}
       size: SIZE_VALUE[d.shopType] || ''
     });
     try { localStorage.setItem('alfs_diag_draft_v1', JSON.stringify({ answers: answers, step: 1 })); } catch(e){}
+    try { sessionStorage.setItem('alfs_opened', '1'); } catch(e){}   // HomeFirst.jsx가 홈으로 보내지 않도록 2중 방어
     location.href = '/diagnosis/new';   // 기존 엔진: 2단계(구조 점수)부터 이어서 시작
   }
 

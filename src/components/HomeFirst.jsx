@@ -25,7 +25,8 @@ export default function HomeFirst() {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
     let first = true
     try { first = !sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, '1') } catch { /* 저장소를 못 쓰는 환경은 매번 처음으로 봄 */ }
-    const direct = DIRECT.includes(pathname.replace(/\/+$/, '')) || pathname.startsWith('/payment')
+    // 무료 가게 진단(/diagnosis → /diagnosis/new → /diagnosis/result/:id)은 정적 1단계 페이지에서 SPA로 넘어오므로 홈으로 보내지 않습니다.
+    const direct = DIRECT.includes(pathname.replace(/\/+$/, '')) || pathname.startsWith('/payment') || pathname.startsWith('/diagnosis')
     if (first && !fromSearch() && !direct && pathname !== '/' && pathname !== '/login' && !new URLSearchParams(search).has('stay')) nav('/', { replace: true })
     window.scrollTo(0, 0)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
