@@ -1,5 +1,5 @@
 // 진단 결과 저장소 — 결과는 이 브라우저(기기)에 저장하고, 이메일을 입력한 뒤에만 열립니다.
-// 회사 쪽(알프스)에는 이메일 주소와 진단 결과 목록만 구글 시트로 보냅니다 (이름·전화번호 등은 받지 않습니다).
+// 회사 쪽(알프스)에는 이메일 주소·가게 이름과 진단 결과 목록만 구글 시트로 보냅니다 (사람 이름·전화번호 등은 받지 않습니다).
 // 로그인 계정·서버 저장소 없이 동작하도록 Firebase 를 쓰지 않습니다.
 import { useSyncExternalStore } from 'react'
 import { ls } from './safeStorage.js'
@@ -90,7 +90,7 @@ export async function unlockResult(id, email) {
   emailSession.set(e)
 
   // 화면은 바로 열고, 시트 기록은 뒤에서 조용히 진행합니다 (실패해도 화면은 그대로).
-  sendToSheet({ id, email: e, result: row.result })
+  sendToSheet({ id, email: e, shopName: row.shop_name, result: row.result })
 
   return { data: row }
 }

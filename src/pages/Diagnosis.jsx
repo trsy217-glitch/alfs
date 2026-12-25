@@ -24,7 +24,7 @@ export default function Diagnosis() {
               <Link to="/diagnosis/new" className="btn btn--primary">내 매장 진단하기</Link>
               {email && <Link to="/my" className="btn btn--ghost">내 진단 기록</Link>}
             </div>
-            <p className="muted mt-s" style={{ fontSize: '0.88rem' }}>가입 없이 시작하고, 결과를 볼 때만 이메일 주소를 받습니다. 이름·전화번호는 받지 않습니다.</p>
+            <p className="muted mt-s" style={{ fontSize: '0.88rem' }}>가입 없이 시작하고, 결과를 볼 때만 이메일 주소와 가게 이름을 저장합니다. 사람 이름·전화번호는 받지 않습니다.</p>
           </div>
           <SamplePreview />
         </div>

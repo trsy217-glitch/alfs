@@ -26,7 +26,7 @@ export default function Login() {
           <ul className="auth-points">
             <li>가입 없이 이메일 주소만 입력하면 됩니다.</li>
             <li>진단은 무료이고, 결과는 이메일을 입력해야 열립니다.</li>
-            <li>이름·전화번호는 받지 않고, 이메일 주소와 진단 결과만 저장합니다.</li>
+            <li>사람 이름·전화번호는 받지 않고, 이메일 주소·가게 이름·진단 결과만 저장합니다.</li>
             <li>같은 이메일로 다시 진단하면 지난 결과와 점수 변화를 비교할 수 있습니다.</li>
           </ul>
           <p className="muted mt-m">아직 진단 전이라면 <Link to="/diagnosis">가게 진단 소개</Link>로 가세요.</p>

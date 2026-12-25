@@ -14,9 +14,10 @@
 - `src/lib/asset.js` — public 파일 경로는 반드시 `asset('images/x.webp')`로 (미리보기 빌드의 상대 경로 대응)
 - 이미지: `public/images/*.webp`
 - 우리가게 진단: `src/diagnosis/questions.js`(24문항 · 구조 점수 7요소 `VALUE_FACTORS` · 업종별 맞춤 1문항), `src/diagnosis/engine.js`(구조 점수 `valueScore` = (품질향상×2.5+재구매율×4.5+확장성×3.5)÷(원가×2.5+재고×1+유통비×2+(6−시장성)×4), 영역 점수·강점·없는 것·보완·실행 계획·상품군·미네랄 적합도)
-- 로그인·저장: 계정 로그인 없이 **이메일 주소 하나**로 결과를 엽니다. `src/lib/store.js`(이 기기 localStorage `alfs_diag_*`, 이메일별 목록), `src/pages/Login.jsx`(이메일 로그인). 진단 항목을 다 채운 뒤 결과 화면에서 이메일을 입력해야 상세 결과가 열리고, 그때 이메일 + 진단 결과 목록이 시트로 갑니다. 이름·전화번호는 받지 않습니다
+- 로그인·저장: 계정 로그인 없이 **이메일 주소 하나**로 결과를 엽니다. `src/lib/store.js`(이 기기 localStorage `alfs_diag_*`, 이메일별 목록), `src/pages/Login.jsx`(이메일 로그인). 진단 항목을 다 채운 뒤 결과 화면에서 이메일을 입력해야 상세 결과가 열리고, 그때 이메일 + 가게 이름 + 진단 결과 목록이 시트로 갑니다. 사람 이름·전화번호는 받지 않습니다
 - 첫 화면: 새로 열면 항상 홈(`src/components/HomeFirst.jsx`, `?stay`로 예외)
-- 진단 → 구글 시트(알프스 내부 보관): 이메일 입력으로 결과를 열 때 `src/lib/sheet.js` → `api/diagnosis-sheet.js` → Apps Script `docs/diagnosis-sheet.gs` → 시트 '진단리포트'(드라이브 '알프스' 폴더, `182p1xVn…`). **이메일 + 진단 결과 목록만** 남기고 이름·전화·가게 이름·지역·전체 응답은 보내지 않습니다. 환경 변수 `DIAG_SHEET_URL`, `DIAG_SHEET_SECRET`. 고객 화면에는 표시하지 않음
+- 진단 → 구글 시트(알프스 내부 보관): 이메일 입력으로 결과를 열 때 `src/lib/sheet.js` → `api/diagnosis-sheet.js` → Apps Script `docs/diagnosis-sheet.gs` → 시트 '진단리포트'(드라이브 '알프스' 폴더, `182p1xVn…`). **이메일 주소·가게 이름 + 진단 결과 목록만** 남기고 사람 이름·전화·지역·전체 응답은 보내지 않습니다. 환경 변수 `DIAG_SHEET_URL`, `DIAG_SHEET_SECRET`. 고객 화면에는 표시하지 않음
+- 다른 기기 진단 기록 불러오기: `/my`에서 이메일 6자리 인증코드로 조회 → `api/diagnosis-auth.js` → 같은 Apps Script의 `action:'sendCode'|'verifyCode'`(대표님 측 버전 6 필요. 미지원이면 `auth_not_ready`로 안내)
 - 배포 사이트도 이메일 게이트 하나로 동작합니다: 이메일을 입력하기 전에는 결과 본문을 그리지 않습니다
 - 보호 화면: `/diagnosis/new`·`/diagnosis/result/:id`·`/my`는 누구나 열 수 있고, 결과 상세만 이메일 입력 뒤에 열립니다 (`RequireAuth`는 더 이상 라우트에 쓰지 않음). 나머지 페이지는 공개
 - 제품: `/products`(오륜미네랄) · `/products/enzyme`(효소세상) · `/products/cafe`(미네랄 카페 레시피 6종, 판매 상품 없음). 탭 목록은 `src/components/ProductTabs.jsx`, 레시피 내용은 `src/config/cafe.js`

@@ -119,8 +119,8 @@ export default function DiagnosisResult() {
             <span className="kicker">내 매장 진단</span>
             <h1 style={{ fontSize: 'var(--t-2xl)', marginBottom: 10 }}>진단이 끝났습니다. 이메일을 입력하면 결과를 볼 수 있어요</h1>
             <p className="muted">
-              진단 결과는 이메일 주소를 입력한 뒤에 열립니다. 이름·전화번호는 받지 않고,
-              <b> 이메일 주소와 진단 결과만</b> 알프스에 기록됩니다.
+              진단 결과는 이메일 주소를 입력한 뒤에 열립니다. 사람 이름·전화번호는 받지 않고,
+              <b> 이메일 주소·가게 이름·진단 결과만</b> 알프스에 기록됩니다.
             </p>
             <form className="form mt-m" onSubmit={unlock} noValidate>
               <div className="field">
@@ -150,7 +150,7 @@ export default function DiagnosisResult() {
               <div className="diag-privacy-details__body">
                 <p>본 진단은 매장의 온라인 노출 상태와 신규 고객 확보 환경을 점검하고, 개선 방향을 제공하기 위해 운영됩니다.</p>
                 <p>입력하신 정보는 진단 결과 산출 및 서비스 운영·품질 확인 목적으로 활용되며, 서비스 관리자도 개별 응답을 확인할 수 있습니다.</p>
-                <p>진단 결과 확인을 위한 이메일은 결과 제공 및 향후 재진단 시 이전 결과와 비교하는 데 활용됩니다.</p>
+                <p>진단 결과 확인을 위한 이메일 주소와 가게 이름은 결과 제공 및 향후 재진단 시 이전 결과와 비교하는 데 활용되며, 사람 이름·전화번호는 받지 않습니다.</p>
                 <p>상담·안내는 직접 요청하신 경우에만 진행됩니다.</p>
               </div>
             </details>
@@ -190,6 +190,7 @@ export default function DiagnosisResult() {
             <button className="btn btn--primary" onClick={consult.open}>내 매장 개선방향 상담받기</button>
           </div>
           <p className="result-next__legal">자가진단 참고용 · 매출·성과를 보장하지 않습니다</p>
+          <Link to="/my" className="result-next__history">이전 진단 기록 보기</Link>
         </div>
 
         <div className="result-foot">

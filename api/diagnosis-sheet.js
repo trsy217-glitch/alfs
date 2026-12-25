@@ -2,7 +2,8 @@
 // 무료 가게 진단을 마친 고객의 결과를 알프스 구글 시트(시트 '진단리포트')에 한 줄로 남깁니다.
 // - 고객 화면에는 아무것도 보여 주지 않습니다 (성공·실패 모두 조용히).
 // - 2026-11-25: 구글 로그인 없이 이메일만 입력하는 방식으로 바뀌었습니다.
-//   남기는 값은 '이메일 + 진단 결과 목록'뿐이며, 이름·전화번호·가게 이름·지역은 받지도 저장하지도 않습니다.
+// - 2026-12-25: 가게 이름(shopName)도 함께 남깁니다.
+//   남기는 값은 '이메일 + 가게 이름 + 진단 결과 목록'이며, 사람 이름·전화번호·지역은 받지도 저장하지도 않습니다.
 //
 // 환경 변수 (Vercel → Settings → Environment Variables) — 없으면 아래 기본값으로 동작합니다.
 //   DIAG_SHEET_URL      구글 Apps Script 웹 앱 주소 (docs/diagnosis-sheet.gs 를 배포해서 나온 주소)
@@ -36,11 +37,12 @@ export default async function handler(req, res) {
   const email = S(b.email, 120)
   if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: 'email' })
 
-  // 시트로 보낼 한 줄 — 이메일과 진단 결과 목록만 담습니다.
+  // 시트로 보낼 한 줄 — 이메일·가게 이름과 진단 결과 목록만 담습니다. (사람 이름·전화번호는 받지 않음)
   const row = {
     secret: process.env.DIAG_SHEET_SECRET || DEFAULT_SHEET_SECRET,
     id: S(b.id, 60),
     email,
+    shopName: S(b.shopName, 80),
     category: S(b.category, 40),
     total: S(b.total, 6),
     grade: S(b.grade, 30),
