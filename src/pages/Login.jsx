@@ -21,7 +21,7 @@ export default function Login() {
     <section className="section auth-page">
       <div className="wrap auth-grid">
         <div className="intro">
-          <span className="kicker">우리가게 진단</span>
+          <span className="kicker">내 매장 진단</span>
           <h1 className="auth-title">이메일 주소 하나로 진단 결과를 보고, 지난 기록도 이어서 봅니다</h1>
           <ul className="auth-points">
             <li>가입 없이 이메일 주소만 입력하면 됩니다.</li>
@@ -51,7 +51,7 @@ export default function Login() {
             </div>
             <div className="btn-row">
               <button type="submit" className="btn btn--primary">내 진단 기록 보기</button>
-              <Link to="/diagnosis/new" className="btn btn--ghost">무료 진단 시작하기</Link>
+              <Link to="/diagnosis/new" className="btn btn--ghost">내 매장 진단하기</Link>
             </div>
           </form>
           <p className="hint auth-hint">진단 기록은 이 브라우저에 저장됩니다. 브라우저 기록을 지우면 결과도 사라집니다.</p>

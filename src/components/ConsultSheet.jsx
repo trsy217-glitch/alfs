@@ -23,7 +23,7 @@ export default function ConsultSheet({ open, onOpen, onClose }) {
       {!open && !hideFab && (
         <div className="fabs">
           <div className="fabs__row">
-            {!pathname.startsWith('/diagnosis') && <Link to="/diagnosis" className="fab fab--line">무료 가게 진단</Link>}
+            {!pathname.startsWith('/diagnosis') && <Link to="/diagnosis" className="fab fab--line">내 매장 진단하기</Link>}
             {pathname !== '/video-maker' && <Link to="/video-maker" className="fab fab--line">홍보영상 만들기</Link>}
           </div>
           <button ref={fabRef} className="fab" onClick={onOpen} aria-haspopup="dialog">

@@ -41,7 +41,7 @@ export default function AiMarketing() {
           <h1>사장님은 매장에, 마케팅은 AI 에이전트에게</h1>
           <p className="lead">식당·카페·건강샵·피부샵·1인 브랜드를 위해, SNS 콘텐츠와 고객 응대, 재구매 관리를 에이전트로 자동화하고 혼자서도 운영할 수 있게 알려드립니다.</p>
           <div className="btn-row mt-m">
-            <Link to="/diagnosis" className="btn btn--drop">우리 매장 무료 진단 받기</Link>
+            <Link to="/diagnosis" className="btn btn--drop">내 매장 진단하기</Link>
             <button className="btn btn--ghost" onClick={consult.open}>상담하기</button>
           </div>
           <p className="notice">{servicePaymentNotice}</p>

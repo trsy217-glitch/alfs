@@ -49,7 +49,7 @@ export default function Header() {
             {email
               ? <Link to="/my" className="header__me" title={`${email} 로 저장된 진단 기록`}>내 진단</Link>
               : <Link to="/login" className="header__me">로그인</Link>}
-            <Link to="/diagnosis" className="btn btn--line header__cta">우리가게 진단하기</Link>
+            <Link to="/diagnosis" className="btn btn--line header__cta">내 매장 진단하기</Link>
             <button className="btn btn--primary header__cta" onClick={consult.open}>상담하기</button>
           </div>
           <button className="menu-btn" aria-label={menu ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={menu} onClick={() => setMenu((v) => !v)}>
@@ -69,7 +69,7 @@ export default function Header() {
           ? <NavLink to="/my" className="navlink" tabIndex={t}>내 진단 기록</NavLink>
           : <NavLink to="/login" className="navlink" tabIndex={t}>이메일 로그인</NavLink>}
         <div className="drawer__btns">
-          <Link to="/diagnosis" className="btn btn--line" tabIndex={t}>우리가게 진단하기</Link>
+          <Link to="/diagnosis" className="btn btn--line" tabIndex={t}>내 매장 진단하기</Link>
           <button className="btn btn--primary" tabIndex={t} onClick={() => { setMenu(false); consult.open() }}>상담하기</button>
         </div>
         {email && (

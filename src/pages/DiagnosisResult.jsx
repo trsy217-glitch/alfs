@@ -116,7 +116,7 @@ export default function DiagnosisResult() {
       <section className="section diag-lock">
         <div className="wrap" style={{ maxWidth: 640 }}>
           <div className="panel">
-            <span className="kicker">무료 가게 진단</span>
+            <span className="kicker">내 매장 진단</span>
             <h1 style={{ fontSize: 'var(--t-2xl)', marginBottom: 10 }}>진단이 끝났습니다. 이메일을 입력하면 결과를 볼 수 있어요</h1>
             <p className="muted">
               진단 결과는 이메일 주소를 입력한 뒤에 열립니다. 이름·전화번호는 받지 않고,
@@ -157,7 +157,7 @@ export default function DiagnosisResult() {
       <div className="wrap">
         <div className="result-bar">
           <div>
-            <p className="muted">우리가게 진단 결과</p>
+            <p className="muted">내 매장 진단 결과</p>
             <p className="result-bar__lock">{normEmail(row.email)} 로 저장된 진단입니다. 결과는 이 브라우저에서 볼 수 있습니다.</p>
           </div>
           <div className="btn-row">
@@ -174,11 +174,11 @@ export default function DiagnosisResult() {
 
         <div className="result-next">
           <div>
-            <h2>진단 결과로 상담받기</h2>
-            <p className="muted">결과를 내려받아 상담 때 보여 주시면 바로 이야기를 시작할 수 있어요.</p>
+            <h2>내 매장 개선방향 상담받기</h2>
+            <p className="muted">결과를 내려받아 상담 때 보여 주시면, 이 진단을 기준으로 개선 방향을 바로 이야기할 수 있어요.</p>
           </div>
           <div className="btn-row">
-            <button className="btn btn--primary" onClick={consult.open}>상담하기</button>
+            <button className="btn btn--primary" onClick={consult.open}>내 매장 개선방향 상담받기</button>
             {row.result.help.map((h) => <Link key={h.title} to={h.to} className="btn btn--ghost">{h.title}</Link>)}
           </div>
         </div>

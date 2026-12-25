@@ -157,7 +157,7 @@ export default function Home() {
             <h2 className="h-section">우리 가게, 어디가 비어 있는지 무료로 진단해 보세요</h2>
             <p className="lead muted mt-s">업종을 고르고 짧은 질문에 답하면 강점과 없는 것, 보완할 것, 이번 주에 할 일이 정리된 진단표가 나옵니다. 결과는 본인만 볼 수 있고 PDF로 받을 수 있어요.</p>
             <div className="btn-row mt-m">
-              <Link to="/diagnosis" className="btn btn--primary">우리가게 진단하기</Link>
+              <Link to="/diagnosis" className="btn btn--primary">내 매장 진단하기</Link>
             </div>
           </div>
           <ul className="diag-band__list">

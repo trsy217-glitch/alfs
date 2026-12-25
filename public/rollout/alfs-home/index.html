@@ -330,6 +330,7 @@ section[id],div[id]{scroll-margin-top:76px}
 .count__reel{display:block;will-change:transform}
 .count__reel span{display:block;height:1em;line-height:1;margin:0;color:inherit}
 .diag__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;margin-top:clamp(28px,3.4vw,42px)}
+.diag__note{margin-top:clamp(16px,1.8vw,22px);font-size:clamp(.82rem,.94vw,.9rem);letter-spacing:.01em;line-height:1.6;color:var(--iv-dim);word-break:keep-all}
 
 /* ───────── Contact : 문의 + 알프스 ALFs 카카오톡 채널 QR + 클릭 카드칩 ───────── */
 .contact{position:relative;background:#0E0E10;padding:clamp(84px,9.6vw,144px) 0 clamp(72px,8vw,116px);text-align:center;overflow:hidden}
@@ -443,7 +444,7 @@ section[id],div[id]{scroll-margin-top:76px}
       <a href="#contact">문의</a>
     </nav>
     <div class="head__right">
-      <a class="head-cta" href="/diagnosis" target="_blank" rel="noopener" aria-label="무료 가게 진단 (새 탭)">무료 가게 진단</a>
+      <a class="head-cta" href="/diagnosis" target="_blank" rel="noopener" aria-label="내 매장 진단하기 (새 탭)">내 매장 진단하기</a>
       <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
         <span></span><span></span>
       </button>
@@ -460,7 +461,7 @@ section[id],div[id]{scroll-margin-top:76px}
     <a class="drawer__link" href="#contact">문의</a>
   </nav>
   <div class="drawer__cta">
-    <a class="btn btn--bronze" href="/diagnosis" target="_blank" rel="noopener"><span class="btn__tx">무료 가게 진단 시작</span></a>
+    <a class="btn btn--bronze" href="/diagnosis" target="_blank" rel="noopener"><span class="btn__tx">내 매장 진단하기</span></a>
   </div>
   <div class="drawer__foot">
     알프스(AL.F.S) · Alpha Food Store<br>
@@ -500,7 +501,7 @@ section[id],div[id]{scroll-margin-top:76px}
     <div class="hero__bottom">
       <p class="hero__sub">오륜미네랄 유통부터 매장 <span class="nw">홍보·신규유입까지.</span> 그 흐름을 직접 짓습니다.</p>
       <div class="hero__cta">
-        <a class="btn btn--bronze" href="/diagnosis" target="_blank" rel="noopener"><span class="btn__tx">무료 가게 진단 시작</span></a>
+        <a class="btn btn--bronze" href="/diagnosis" target="_blank" rel="noopener"><span class="btn__tx">내 매장 진단하기</span></a>
         <a class="btn btn--ghost" href="https://street.alfs.kr/" target="_blank" rel="noopener"><span class="btn__tx">3D 알프스거리 둘러보기</span></a>
       </div>
     </div>
@@ -675,7 +676,7 @@ section[id],div[id]{scroll-margin-top:76px}
 <section class="diag grain" id="diagnosis" aria-labelledby="diagTitle">
   <div class="wrap">
     <header class="sec-head">
-      <h2 id="diagTitle">무료 가게 진단</h2>
+      <h2 id="diagTitle">내 매장 진단</h2>
     </header>
     <p class="diag__lead">손님은 오는데 어디서 새는지 모르겠다면,<br>가게 진단하고 <strong>리포트 한 장으로 해결.</strong></p>
 
@@ -687,9 +688,10 @@ section[id],div[id]{scroll-margin-top:76px}
     <p class="diag__plan">이번 주 · 한 달 · 석 달, 세 단계 실행 계획을 담은 <b>PDF 리포트</b></p>
 
     <div class="diag__cta">
-      <a class="btn btn--bronze" href="/diagnosis" target="_blank" rel="noopener"><span class="btn__tx">무료 가게 진단 시작</span></a>
+      <a class="btn btn--bronze" href="/diagnosis" target="_blank" rel="noopener"><span class="btn__tx">내 매장 진단하기</span></a>
       <a class="btn btn--ghost" href="https://pf.kakao.com/_JdTPX" target="_blank" rel="noopener"><span class="btn__tx">카카오톡 채널 상담 · 알프스 ALFs</span></a>
     </div>
+    <p class="diag__note">비용 없음 · 5분 · 가입 없이 시작</p>
   </div>
 </section>
 
@@ -711,7 +713,7 @@ section[id],div[id]{scroll-margin-top:76px}
       <p class="kakao__desc">카카오톡으로 QR을 스캔하거나,<br> 아래 카드를 누르면 바로 이동합니다.</p>
       <ul class="chips" aria-label="알프스 바로가기">
         <li><a class="chip chip--primary" href="https://pf.kakao.com/_JdTPX" target="_blank" rel="noopener">카카오톡 채널</a></li>
-        <li><a class="chip" href="/diagnosis" target="_blank" rel="noopener">무료 가게 진단</a></li>
+        <li><a class="chip" href="/diagnosis" target="_blank" rel="noopener">내 매장 진단하기</a></li>
         <li><a class="chip" href="https://street.alfs.kr/" target="_blank" rel="noopener">3D 알프스거리</a></li>
         <li><a class="chip" href="https://alfs-showroom-official.vercel.app/" target="_blank" rel="noopener">플래그십 쇼룸</a></li>
         <li><a class="chip" href="https://oryun-mineral.vercel.app/" target="_blank" rel="noopener">오륜미네랄</a></li>

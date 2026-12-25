@@ -22,7 +22,7 @@ export default function MyDiagnoses() {
       <section className="section">
         <div className="wrap" style={{ maxWidth: 640 }}>
           <div className="panel">
-            <span className="kicker">무료 가게 진단</span>
+            <span className="kicker">내 매장 진단</span>
             <h1 style={{ fontSize: 'var(--t-2xl)', marginBottom: 10 }}>이메일을 입력하면 내 진단 기록을 볼 수 있어요</h1>
             <p className="muted">진단할 때 입력한 이메일 주소를 적어 주세요. 이 브라우저에 저장된 진단 기록을 보여 드립니다.</p>
             <form className="form mt-m" onSubmit={open} noValidate>
