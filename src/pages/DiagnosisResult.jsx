@@ -174,7 +174,7 @@ export default function DiagnosisResult() {
 
         <div className="result-next">
           <div>
-            <h2>내 매장 개선방향 상담받기</h2>
+            <h2>내 매장 개선방향 상담</h2>
             <p className="muted">결과를 내려받아 상담 때 보여 주시면, 이 진단을 기준으로 개선 방향을 바로 이야기할 수 있어요.</p>
           </div>
           <div className="btn-row">

@@ -22,6 +22,7 @@ import RefundPolicy from './pages/RefundPolicy.jsx'
 import PaymentSuccess from './pages/PaymentSuccess.jsx'
 import PaymentFail from './pages/PaymentFail.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
+import DiagShell from './components/DiagShell.jsx'
 
 // 홈(개편 시안 v14)과 무료 가게 진단 소개(리디자인 시안 v7)는 정적 HTML 로 서빙합니다.
 // (public/rollout → scripts/rollout.mjs 가 빌드 때 dist/index.html · dist/diagnosis.html 로 넣습니다)
@@ -46,21 +47,18 @@ import BuySheet from './components/BuySheet.jsx'
 export default function App() {
   // /stock 은 공개 사이트와 완전히 분리된 앱 화면으로 그립니다(헤더·푸터·상담창 없음).
   const { pathname } = useLocation()
-  const isStock = pathname.replace(/\/+$/, '') === '/stock'
+  const cleanPath = pathname.replace(/\/+$/, '')
+  const isStock = cleanPath === '/stock'
+  // /diagnosis/new(2~6단계 설문) · /diagnosis/result/:id(이메일 게이트 + 결과)는
+  // 예전 알프스 헤더·푸터·플로팅 상담/주문 시트에서 완전히 떼어 내고,
+  // /diagnosis 소개와 같은 다크·골드 껍데기(DiagShell)로 그립니다.
+  const isDiagApp = /^\/diagnosis\/(new|result(\/|$))/.test(cleanPath)
   const [open, setOpen] = useState(false)
   const [buyOpen, setBuyOpen] = useState(false)
   // 주문서에 담을 상품. null 이면 기본 상품(오륜미네랄)으로 열립니다.
   const [buyItem, setBuyItem] = useState(null)
   const openBuy = (item) => { setBuyItem(item || null); setBuyOpen(true) }
-  return (
-    <AuthProvider>
-    <ConsultContext.Provider value={{ open: () => setOpen(true) }}>
-    <BuyContext.Provider value={{ open: openBuy, close: () => setBuyOpen(false) }}>
-      {!isStock && <HomeFirst />}
-      {!isStock && <SeoHead />}
-      <ScrollToTop />
-      {!isStock && <a href="#main" className="sr-only">본문으로 건너뛰기</a>}
-      {!isStock && <Header />}
+  const mainEl = (
       <main id="main">
         <ErrorBoundary>
         <Suspense fallback={<div className="page-loading" role="status">불러오는 중…</div>}>
@@ -101,9 +99,20 @@ export default function App() {
         </Suspense>
         </ErrorBoundary>
       </main>
-      {!isStock && <Footer />}
-      {!isStock && <ConsultSheet open={open} onOpen={() => setOpen(true)} onClose={() => setOpen(false)} />}
-      {!isStock && <BuySheet open={buyOpen} item={buyItem} onClose={() => setBuyOpen(false)} />}
+  )
+  return (
+    <AuthProvider>
+    <ConsultContext.Provider value={{ open: () => setOpen(true) }}>
+    <BuyContext.Provider value={{ open: openBuy, close: () => setBuyOpen(false) }}>
+      {!isStock && <HomeFirst />}
+      {!isStock && <SeoHead />}
+      <ScrollToTop />
+      {!isStock && !isDiagApp && <a href="#main" className="sr-only">본문으로 건너뛰기</a>}
+      {!isStock && !isDiagApp && <Header />}
+      {isDiagApp ? <DiagShell>{mainEl}</DiagShell> : mainEl}
+      {!isStock && !isDiagApp && <Footer />}
+      {!isStock && <ConsultSheet open={open} onOpen={() => setOpen(true)} onClose={() => setOpen(false)} hideFab={isDiagApp} diag={isDiagApp} />}
+      {!isStock && !isDiagApp && <BuySheet open={buyOpen} item={buyItem} onClose={() => setBuyOpen(false)} />}
     </BuyContext.Provider>
     </ConsultContext.Provider>
     </AuthProvider>

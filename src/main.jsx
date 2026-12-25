@@ -3,6 +3,8 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter, HashRouter } from 'react-router-dom'
 import App from './App.jsx'
 import './styles/global.css'
+// /diagnosis/new · /diagnosis/result/:id 전용 다크·골드 테마 (global.css 뒤에 와야 덮어씁니다)
+import './styles/diagnosis-dark.css'
 
 // 배포(Vercel·Netlify 등)는 BrowserRouter, 정적 미리보기는 HashRouter
 const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
