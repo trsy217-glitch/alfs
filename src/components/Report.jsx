@@ -399,9 +399,9 @@ export default function Report({ r, createdAt, delta }) {
         onToggle={(e) => setDetailOpen(e.currentTarget.open)}
       >
         <summary className="d2-cue">
-          <span className="d2-cue__label d2-cue__label--open">왜 {cueScore}점인지 아래에서 확인하기</span>
+          <span className="d2-cue__label d2-cue__label--open">점수 올리는 방법 자세히 보기</span>
           <span className="d2-cue__label d2-cue__label--close">상세 진단 접기</span>
-          <svg className="d2-cue__chev" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.2 5 7 9.8 11.8 5" fill="none" stroke="#D4B886" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg className="d2-cue__chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.2 5 7 9.8 11.8 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </summary>
 
         <div className="d2-detail">
