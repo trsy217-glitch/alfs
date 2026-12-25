@@ -546,6 +546,7 @@ body.diag-dark .sheet__more { color: #C9AC7C; text-decoration: underline; text-u
 .diag-shell .result-page > .wrap { max-width: 860px; }
 .diag-shell .report-wrap.d2-wrap { background: transparent; border: 0; border-radius: 0; padding: 0; margin-top: 0; }
 .diag-shell .report-wrap.d2-wrap.is-capturing { background: #0A0B0D; border: 0; width: 900px; max-width: none; padding: 36px 40px 40px; margin: 0; }
+.diag-shell .report-wrap.d2-wrap.is-capturing .d2-more > summary { display: none; }
 
 .diag-shell .report.d2 {
   --d2-bg: #0A0B0D;
@@ -907,8 +908,13 @@ body.diag-dark .sheet__more { color: #C9AC7C; text-decoration: underline; text-u
   .diag-shell .d2-badge__bar .pow { background: #1F6B4E !important; }
   .diag-shell .d2-badge__bar .load { background: #B23A40 !important; }
   .diag-shell .d2-deep__body { border-top-color: #bbb !important; }
-  .diag-shell .d2-deep h3, .diag-shell .d2-sec__head h2, .diag-shell .d2-find__what, .diag-shell .d2-strip__val { color: #111 !important; }
+  .diag-shell .d2-deep h3, .diag-shell .d2-sec__head h2, .diag-shell .d2-find__what, .diag-shell .d2-strip__val,
+  .diag-shell .d2-deep__summary, .diag-shell .d2-strows span { color: #111 !important; }
   .diag-shell .d2-deep__desc, .diag-shell .d2-find__fix, .diag-shell .d2-strows em, .diag-shell .d2-strip__sub { color: #555 !important; }
+  .diag-shell .d2-find__fix b { color: #333 !important; }
+  .diag-shell .d2-strip__side--miss .d2-strip__label { color: #B23A40 !important; }
+  .diag-shell .d2-strip__side--todo .d2-strip__label { color: #6B5426 !important; }
+  .diag-shell .d2-more > summary { display: none !important; }
   .diag-shell .d2-find__tag--coral { background: #B23A40 !important; color: #fff !important; }
   .diag-shell .d2-find__tag--ghost { color: #8A2E35 !important; border-color: #B23A40 !important; }
   .diag-shell .d2-empty { color: #444 !important; border-color: #bbb !important; }
