@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import RadarChart from './RadarChart.jsx'
 
 const fmtDate = (iso) => {
@@ -20,36 +20,161 @@ const areaName = (id) => AREA_LABEL[id] || id || ''
 const areaShort = (id) => AREA_SHORT[id] || String(AREA_LABEL[id] || id || '').split(' ')[0]
 const whenOf = (p) => WHEN[p] || ''
 
-// 항목 문장에서 짧은 배지 문구 만들기 (예: "…짧은 영상(릴스·쇼츠)이 없습니다." → "릴스·쇼츠 없음")
+// 항목 문장에서 첫 화면에 넣을 짧은 명사만 뽑습니다.
+// (예: "손님과 다시 연결되는 카카오톡 채널이 없습니다." → "카카오톡 채널", "…짧은 영상(릴스·쇼츠)이 없습니다." → "릴스·쇼츠")
+const BADGE_NAME = [
+  [/네이버\s*플레이스|스마트\s*플레이스/, '스마트플레이스'],
+  [/차별점|가게만의 이유/, '차별점'],
+  [/SNS/, 'SNS 운영'],
+  [/원데이/, '원데이 참여'],
+  [/사진·글/, '사진·글'],
+]
+const BADGE_ADV = /^(거의|전혀|따로|아직|별로)$/
+const bareParticle = (w) => String(w || '').replace(/(이|가|은|는)$/, '')
+// 관형어(…는 · …을 · …할 · …된 등)는 앞 명사에 붙이지 않습니다.
+function isAdnominal(w) {
+  if (!w) return false
+  if (/(는|은|을|를|던|된|할|갈|볼|올|살|만들|낮출|높일|잡을)$/.test(w)) return true
+  const c = w.charCodeAt(w.length - 1)
+  return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 === 8
+}
+const isJosaWord = (w) => /(의|에|로|와|과|에서|에게|부터|보다|처럼|으로)$/.test(w)
+// 어절 경계에서 자르고 필요하면 …로 마감합니다.
+function clipWords(text, max = 16) {
+  const t = String(text || '').trim()
+  if (t.length <= max) return t
+  let out = ''
+  for (const w of t.split(/\s+/)) {
+    if ((out ? out.length + 1 + w.length : w.length) > max - 1) break
+    out = out ? `${out} ${w}` : w
+  }
+  return `${out || t.slice(0, max - 1)}…`
+}
+function badgeNoun(text) {
+  const t = String(text || '').trim().replace(/[.。]+$/, '')
+  if (!t) return ''
+  const paren = t.match(/\(([^)]+)\)/)
+  if (paren && /없/.test(t)) return paren[1].trim()
+  for (const [re, name] of BADGE_NAME) if (re.test(t)) return name
+  const words = t.split(/\s+/)
+  // "…이/가/은/는 (거의) 없습니다" → 조사(이/가/은/는)와 서술어를 함께 떼고 명사구만 남깁니다.
+  let i = words.findIndex((w) => /없습니다$/.test(w))
+  if (i >= 0) {
+    let head = words[i].replace(/없습니다$/, '')
+    while (!head && i > 0) { i -= 1; head = words[i] }
+    while (i > 0 && BADGE_ADV.test(bareParticle(head))) { i -= 1; head = words[i] }
+    head = bareParticle(head)
+    if (head) {
+      const prev = i > 0 ? words[i - 1] : ''
+      const join = prev && !isAdnominal(prev) && !isJosaWord(prev) && !BADGE_ADV.test(prev)
+      return join ? `${prev} ${head}` : head
+    }
+  }
+  // 그 밖의 서술문은 첫 주어·목적어 명사구만 뽑습니다.
+  for (let k = 0; k < Math.min(words.length, 6); k += 1) {
+    const m = words[k].match(/^(.+?)(이|가|을|를)$/)
+    if (m && m[1].length >= 2) {
+      const prev = k > 0 ? words[k - 1] : ''
+      const join = prev && !isAdnominal(prev) && !isJosaWord(prev) && !BADGE_ADV.test(prev)
+      return join ? `${prev} ${m[1]}` : m[1]
+    }
+  }
+  return clipWords(t, 16)
+}
+// 약점 카드 배지 문구 (예: "…짧은 영상(릴스·쇼츠)이 없습니다." → "릴스·쇼츠 없음")
 function shortBadge(text) {
   const t = String(text || '').trim()
   if (!t) return ''
   const paren = t.match(/\(([^)]+)\)/)
-  if (paren && /없/.test(t)) return `${paren[1]} 없음`
-  const m = t.match(/([^,.\s]+(?:\s[^,.\s]+)?)\s*(?:이|가)?\s*없습니다/)
-  if (m) return `${m[1]} 없음`
-  const bare = t.replace(/[.。]+$/, '')
-  return bare.length > 16 ? `${bare.slice(0, 15)}…` : bare
+  if (paren && /없/.test(t)) return `${paren[1].trim()} 없음`
+  if (/없습니다[.。]?$/.test(t)) return `${badgeNoun(t)} 없음`
+  if (/않았?습니다[.。]?$/.test(t)) return badgeNoun(t)
+  return clipWords(t.replace(/[.。]+$/, ''), 16)
 }
 
-// 실행 항목 문장을 스트립에 들어갈 짧은 한 줄로 (예: "카카오톡 채널을 열어 상담·예약·소식 알림 창구로 쓰세요." → "카카오톡 채널을 열어 상담")
+// 실행 항목 문장을 스트립에 들어갈 짧은 한 줄로. 흔한 문장은 행동구로 매핑하고,
+// 나머지는 첫 행동구만 어절 경계에서 자릅니다.
+// (예: "카카오톡 채널을 열어 상담·예약·소식 알림 창구로 쓰세요." → "카카오톡 채널 열기")
+const FIX_SHORT = [
+  [/^카카오톡 채널을?\s*(열어|열고)/, '카카오톡 채널 열기'],
+  [/^15초 영상/, '15초 영상 주 1회'],
+  [/^스마트플레이스/, '스마트플레이스 등록'],
+  [/^스마트스토어/, '스마트스토어 열기'],
+  [/^네이버 플레이스와 인스타그램/, '플레이스·인스타 시작'],
+  [/^종이 스탬프나 카카오톡 채널 쿠폰/, '스탬프·쿠폰 만들기'],
+  [/^월 1회 체험 데이/, '월 1회 체험 데이'],
+  [/^고객층이 겹치지만/, '이웃 가게 제휴'],
+  [/^구조 점수에서/, '3회권·월 정기 세트'],
+  [/^경쟁점이 하지 않는 한 가지/, '차별점 한 줄 적기'],
+  [/^예약·주문·문의 응답부터 자동화/, '예약·문의 자동 응답'],
+  [/^메뉴판 첫 줄과 인스타 고정 게시물/, '시그니처 메뉴 알리기'],
+  [/^재료 하나를 정해 시즌 시그니처 메뉴/, '시즌 시그니처 메뉴'],
+  [/^오후·저녁 손님용 논카페인 메뉴/, '논카페인 메뉴 2종'],
+  [/^카운터 옆에 상시 체험 코너/, '상시 체험 코너'],
+  [/^구매일과 예상 소진일/, '소진일 알림 보내기'],
+  [/^판매 시 소진 예정일/, '소진 예정일 안내'],
+  [/^관리 마지막 5분을 홈케어/, '홈케어 상품 제안'],
+  [/^잔여 2회 시점에 재등록/, '재등록 혜택 안내'],
+  [/^회원권 만료일 목록/, '만료일 목록 만들기'],
+  [/^운동 후 음료 1종/, '운동 후 음료 1종'],
+  [/^주 1회 챌린지·인증 이벤트/, '주 1회 회원 이벤트'],
+  [/^카카오톡 채널이나 오픈채팅방/, '오픈채팅방 열기'],
+  [/^포장 전용 세트 1개/, '포장 전용 세트'],
+  [/^시술 마무리 때/, '시술 후 홈케어 소개'],
+  [/^휴게 공간에 음료/, '휴게 공간 음료 메뉴'],
+  [/^자주 함께 사는 조합 3개/, '조합 상담 카드 만들기'],
+  [/^동의받은 단골부터 구매 품목/, '구매 이력 기록하기'],
+  [/^주말 오후 2시간 시식대/, '주말 시식대 운영'],
+  [/^첫 화면 문구와 대표 사진/, '첫 화면·사진 바꾸기'],
+  [/^대표 상품 1개의 상세페이지/, '상세페이지 만들기'],
+  [/^원데이 참가자에게 4주 시리즈/, '4주 시리즈 클래스 제안'],
+  [/^클래스와 어울리는 상품 1~2개/, '클래스 연계 상품 판매'],
+  [/^줄어든 시간대·요일/, '줄어든 시간대 혜택'],
+  [/^단골에게 먼저 연락해/, '단골 재방문 연락'],
+  [/^그 한 문장을 간판 아래/, '차별점 세 곳에 적기'],
+  [/^단골 5명에게 우리 가게에 오는 이유/, '단골 5명에게 묻기'],
+  [/^요일별 주제/, '주 3회 업로드'],
+  [/^오늘 매장 사진 한 장/, '오늘 사진 1장 올리기'],
+  [/^2주 안에 쓰는 재방문 쿠폰/, '2주 재방문 쿠폰'],
+  [/^카카오톡 채널 친구 추가 혜택/, '카카오톡 채널 친구 모으기'],
+  [/^"?처음이라면 이것/, '입문 상품 표시하기'],
+  [/^주력 상품의 소용량·체험 버전/, '소용량 체험판 만들기'],
+  [/^단골용 3회권·월 정기 세트/, '3회권·월 정기 세트'],
+  [/^사진·글 초안은 자동화/, '사진·글 초안 자동화'],
+  [/^촬영 각도·문구 템플릿/, '촬영·문구 템플릿'],
+  [/^손님 반응을 모아 분기마다/, '분기마다 메뉴 개선'],
+  [/^다 쓸 무렵 먼저 연락하는 안내/, '소진 임박 안내·재구매'],
+  [/^사장님 손을 거치지 않는 판매 창구/, '자동 판매 창구 1개'],
+  [/^체험권·클래스·세트 구성/, '체험권·세트 구성'],
+  [/^예약·선주문 판매/, '예약·선주문 판매'],
+  [/^배달앱·중간 유통 대신/, '포장·직접 주문 창구'],
+  [/^나만 할 수 있는 한 가지/, '특화 메뉴 정하기'],
+]
 function shortFix(fix) {
-  let s = String(fix || '').replace(/\([^)]*\)/g, '').trim()
-  s = s.split(/\s*[·.]\s*/)[0].trim()
-  s = s.replace(/\s*(쓰세요|하세요|보세요|주세요|두세요|만드세요|올리세요|바꾸세요|줄이세요|낮추세요|높이세요|잡으세요|해 보세요)$/, '').trim()
-  return s.length > 18 ? `${s.slice(0, 17)}…` : s
+  const raw = String(fix || '').trim()
+  if (!raw) return ''
+  for (const [re, out] of FIX_SHORT) if (re.test(raw)) return out
+  let s = raw.replace(/\([^)]*\)/g, '').replace(/["“”]/g, '').trim()
+  const sents = s.split(/[.。]\s*/).map((x) => x.trim()).filter(Boolean)
+  let first = sents[0] || ''
+  // 첫 문장이 설명문(…입니다/습니다)이면 실제 행동이 담긴 다음 문장을 씁니다.
+  if (sents.length > 1 && /(니다|습니다)$/.test(first)) first = sents[1]
+  s = first
+  s = s.replace(/\s*(?:해\s*보세요|해\s*두세요|어\s*두세요|아\s*두세요|고\s*두세요|하세요|세요|십시오)$/, '').trim()
+  s = s.replace(/[,\s]+$/, '')
+  return clipWords(s, 18)
 }
 
 // 진단 결과 리포트 본문 — D-2안(대형 약점 카드 · 7각 레이더 중심형).
 // PDF·이미지로 내려받을 때 이 영역을 그대로 찍습니다.
 export default function Report({ r, createdAt, delta }) {
+  const [detailOpen, setDetailOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const [deepOpen, setDeepOpen] = useState(false)
-  const detailRef = useRef(null)
 
   // 인쇄(Ctrl+P) 때는 접어 둔 상세 리포트도 자동으로 펼칩니다.
   useEffect(() => {
-    const openAll = () => { setMoreOpen(true); setDeepOpen(true) }
+    const openAll = () => { setDetailOpen(true); setMoreOpen(true); setDeepOpen(true) }
     window.addEventListener('beforeprint', openAll)
     return () => window.removeEventListener('beforeprint', openAll)
   }, [])
@@ -104,7 +229,9 @@ export default function Report({ r, createdAt, delta }) {
     else if (low.length === 1) weakWhy = `나머지 ${strong.length}곳은 ${strongMin}점 이상인데, 여기만 낮아요`
     else weakWhy = `가장 낮은 영역이에요. ${low.length}곳을 함께 손보면 좋아요`
   }
-  const weakBadge = shortBadge((weak[0] || missing[0])?.text)
+  const weakBadge = weak[0]
+    ? shortBadge(weak[0].text)
+    : (missing[0] ? `${badgeNoun(missing[0].text)} 없음` : '')
   const lowestShort = lowest ? areaShort(lowest.id) : ''
 
   // 레이더 카드 아래 설명
@@ -119,9 +246,7 @@ export default function Report({ r, createdAt, delta }) {
   // 하단 첫 화면 스트립: 놓친 부분 → 이번 주 할 일
   const missItem = missing[0] || weak[0] || null
   const missIsMissing = !!missing[0]
-  const missTitle = missItem
-    ? shortBadge(missItem.text).replace(/\s*없음$/, '')
-    : '빠진 항목 없음'
+  const missTitle = missItem ? badgeNoun(missItem.text) : '빠진 항목 없음'
   const missSub = missItem
     ? (missIsMissing
       ? `${areaName(missItem.area)} 영역에서 빠져 있어요`
@@ -134,10 +259,17 @@ export default function Report({ r, createdAt, delta }) {
     : (planNow.length > 1 ? `이번 주 할 일 ${planNow.length}개` : '')
 
   const items = [
-    ...weak.map((f) => ({ ...f, kind: 'weak' })),
     ...missing.map((f) => ({ ...f, kind: 'missing' })),
+    ...weak.map((f) => ({ ...f, kind: 'weak' })),
   ]
+  // 상세 목록은 실행 시점(이번 주 · 한 달 안 · 석 달 안)으로 나눠 우선순위를 보여 줍니다.
+  const findGroups = [
+    { key: 'now', rank: '1순위', title: '이번 주 바로', items: items.filter((f) => Number(f.p) === 1) },
+    { key: 'month', rank: '2순위', title: '한 달 안에', items: items.filter((f) => Number(f.p) === 2) },
+    { key: 'later', rank: '3순위', title: '석 달 안에', items: items.filter((f) => ![1, 2].includes(Number(f.p))) },
+  ].filter((g) => g.items.length > 0)
   const cueScore = lowest ? lowest.score : total
+  const gradeTone = total >= 80 ? 'high' : total >= 60 ? 'mid' : 'low'
 
   return (
     <article className="report d2">
@@ -173,7 +305,7 @@ export default function Report({ r, createdAt, delta }) {
             )}
           </div>
           <div className="d2-badge">
-            <span className="d2-badge__grade">{r.grade || '진단 완료'}</span>
+            <span className={`d2-badge__grade d2-badge__grade--${gradeTone}`}>{r.grade || '진단 완료'}</span>
             {value && typeof value.value === 'number' && (
               <>
                 <span className="d2-badge__struct"><em>구조 점수</em><b>{value.value.toFixed(2)}</b></span>
@@ -253,16 +385,18 @@ export default function Report({ r, createdAt, delta }) {
         </div>
       </section>
 
-      <button
-        type="button"
-        className="d2-cue"
-        onClick={() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+      <details
+        className="d2-detail-toggle"
+        open={detailOpen}
+        onToggle={(e) => setDetailOpen(e.currentTarget.open)}
       >
-        <span>왜 {cueScore}점인지 아래에서 확인하기</span>
-        <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.2 5 7 9.8 11.8 5" fill="none" stroke="#D4B886" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
+        <summary className="d2-cue">
+          <span className="d2-cue__label d2-cue__label--open">왜 {cueScore}점인지 아래에서 확인하기</span>
+          <span className="d2-cue__label d2-cue__label--close">상세 진단 접기</span>
+          <svg className="d2-cue__chev" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.2 5 7 9.8 11.8 5" fill="none" stroke="#D4B886" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </summary>
 
-      <div className="d2-detail" ref={detailRef}>
+        <div className="d2-detail">
         <section className="d2-sec">
           <div className="d2-sec__head">
             <h2>왜 {cueScore}점일까 — 놓친 부분 · 보완할 것</h2>
@@ -271,21 +405,32 @@ export default function Report({ r, createdAt, delta }) {
           {items.length === 0 ? (
             <p className="d2-empty">놓친 부분 없이 잘 갖추고 있어요. 지금 잘하고 있는 것을 이어 가면 됩니다.</p>
           ) : (
-            <div className="d2-finds">
-              {items.map((f, i) => (
-                <article key={`${f.kind}-${i}`} className={`d2-find ${f.kind === 'weak' ? 'd2-find--weak' : 'd2-find--miss'}`} data-break>
-                  <div className="d2-find__top">
-                    <span className={`d2-find__tag ${f.kind === 'weak' ? 'd2-find__tag--coral' : 'd2-find__tag--ghost'}`}>
-                      {f.kind === 'weak' ? '보완할 것' : '놓친 부분'}
-                    </span>
-                    <span className="d2-find__area">
-                      {areaName(f.area)}{f.kind === 'weak' && scoreOf(f.area) != null ? ` · ${scoreOf(f.area)}점` : ''}
-                    </span>
-                    {whenOf(f.p) && <span className="d2-find__when">{whenOf(f.p)}</span>}
+            <div className="d2-fgroups">
+              {findGroups.map((g) => (
+                <section key={g.key} className={`d2-fgroup d2-fgroup--${g.key}`}>
+                  <div className="d2-fgroup__head">
+                    <span className="d2-fgroup__rank">{g.rank}</span>
+                    <h3 className="d2-fgroup__title">{g.title}</h3>
+                    <span className="d2-fgroup__count">{g.items.length}건</span>
                   </div>
-                  <p className="d2-find__what">{f.text}</p>
-                  {f.fix && <p className="d2-find__fix"><b>할 일</b>{f.fix}</p>}
-                </article>
+                  <div className="d2-finds">
+                    {g.items.map((f, i) => (
+                      <article key={`${f.kind}-${i}`} className={`d2-find ${f.kind === 'weak' ? 'd2-find--weak' : 'd2-find--miss'}`} data-break>
+                        <div className="d2-find__top">
+                          <span className={`d2-find__tag ${f.kind === 'weak' ? 'd2-find__tag--coral' : 'd2-find__tag--ghost'}`}>
+                            {f.kind === 'weak' ? '보완할 것' : '놓친 부분'}
+                          </span>
+                          <span className="d2-find__area">
+                            {areaName(f.area)}{scoreOf(f.area) != null ? ` · ${scoreOf(f.area)}점` : ''}
+                          </span>
+                          {whenOf(f.p) && <span className="d2-find__when">{whenOf(f.p)}</span>}
+                        </div>
+                        <p className="d2-find__what">{f.text}</p>
+                        {f.fix && <p className="d2-find__fix"><b>할 일</b>{f.fix}</p>}
+                      </article>
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           )}
@@ -432,7 +577,8 @@ export default function Report({ r, createdAt, delta }) {
             </footer>
           </div>
         </details>
-      </div>
+        </div>
+      </details>
     </article>
   )
 }
