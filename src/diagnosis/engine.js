@@ -91,7 +91,7 @@ export function diagnose(answers) {
     }
     if (q.type === 'scale') {
       bucket[q.area].push(clamp(Number(v) * 20))
-      if (Number(v) <= 2) add('weak', q.area, '사진·글 올리는 일이 부담스러운 상태입니다.', '촬영 각도·문구 템플릿을 정해 두고, 글 초안은 AI 에이전트가 쓰게 하세요.', 2)
+      if (Number(v) <= 2) add('weak', q.area, '사진·글 올리는 일이 부담스러운 상태입니다.', '촬영 각도·문구 템플릿을 정해 두고, 글 초안은 자동화 도구로 미리 만들어 두세요.', 2)
       if (Number(v) >= 4) add('strength', q.area, '스마트폰으로 직접 콘텐츠를 만들 수 있습니다.')
     }
   })
