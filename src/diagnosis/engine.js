@@ -209,7 +209,7 @@ export function diagnose(answers) {
 
   // 9) 알프스가 도울 수 있는 것 (약한 영역 기준)
   const help = []
-  if (score('online') < 60 || score('capacity') < 60) help.push({ to: '/ai-marketing', title: 'AI 에이전트로 SNS 자동화', text: '게시물·블로그 초안과 리뷰 답글을 에이전트가 준비하고 사장님은 확인만 합니다.' })
+  if (score('online') < 60 || score('capacity') < 60) help.push({ to: '/ai-marketing', title: 'SNS·리뷰 운영 자동화', text: '게시물·블로그 초안과 리뷰 답글을 미리 준비하고 사장님은 확인만 합니다.' })
   if (score('customer') < 60) help.push({ to: '/ai-marketing', title: '고객 DB와 재방문 알림 세팅', text: '카카오톡 채널 친구 모으기부터 재구매 시점 안내까지 자동으로 이어 드립니다.' })
   if (score('product') < 60 || score('offline') < 60) help.push({ to: '/partner', title: '파트너샵 입점으로 체험·정기 상품 추가', text: '체험 키트, 진열 가이드, 판매 교육을 함께 받는 샵인샵 입점을 검토해 보세요.' })
   if (!help.length) help.push({ to: '/partner', title: '다음 성장 상품 더하기', text: '기반이 탄탄한 가게일수록 새 상품이 빠르게 자리 잡습니다. 파트너샵 입점을 검토해 보세요.' })
