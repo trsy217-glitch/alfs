@@ -99,7 +99,9 @@ export async function unlockResult(id, email) {
 export function listResults(email) {
   const e = normEmail(email)
   if (!e) return { data: [] }
-  return { data: ls.get(INDEX_KEY, []).filter((x) => normEmail(x.email) === e) }
+  const index = ls.get(INDEX_KEY, [])
+  if (!Array.isArray(index)) return { data: [] } // 손상된 저장값이어도 내 진단 기록 화면이 멈추지 않게
+  return { data: index.filter((x) => x && normEmail(x.email) === e) }
 }
 
 export function deleteResult(id) {

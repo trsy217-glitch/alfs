@@ -409,6 +409,50 @@ body.diag-dark { background: #0C0C0E; color: #EAE6DF; }
 .diag-shell .result-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .diag-shell .confirm { color: var(--dg-dim); }
 
+/* ───────────────── 내 진단 기록 (/my) — 다크·골드 껍데기 안에서 ───────────────── */
+.diag-shell .my-gate, .diag-shell .my-page, .diag-shell .page-error { padding: clamp(26px, 3.4vw, 48px) 0 clamp(64px, 8vw, 96px); }
+.diag-shell .my-gate .form { gap: 18px; margin-top: 24px; }
+.diag-shell .my-gate .field .err { margin-top: 8px; }
+.diag-shell .my-gate .btn-row { gap: 10px; }
+.diag-shell .my-gate .btn-row .btn { flex: 1 1 auto; }
+.diag-shell .my-page .my { max-width: 880px; }
+
+.diag-shell .my__head { align-items: flex-end; gap: 16px 24px; margin-bottom: 24px; }
+.diag-shell .my__head h1 { font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
+.diag-shell .my__head .btn-row { gap: 8px; }
+.diag-shell .my__head .btn { min-height: 46px; padding: 0 20px; font-size: 14px; }
+
+.diag-shell .my__list { border-top: 1px solid var(--dg-line); }
+.diag-shell .my__list li { border-bottom: 1px solid var(--dg-line); }
+.diag-shell .my__list a { grid-template-columns: 112px 1fr auto; gap: 16px; padding: 20px 8px; border-bottom: 0; transition: background .2s ease; }
+.diag-shell .my__list a:hover { background: rgba(184, 155, 106, .06); }
+.diag-shell .my__date { font-family: var(--dg-en); font-weight: 500; font-size: 13px; letter-spacing: .01em; color: var(--dg-dim); font-variant-numeric: tabular-nums; }
+.diag-shell .my__name { gap: 2px; }
+.diag-shell .my__name b { font-size: 17px; font-weight: 600; letter-spacing: -.015em; color: var(--dg-ivory); }
+.diag-shell .my__name span { font-size: 13px; color: var(--dg-dim); }
+.diag-shell .my__score { gap: 10px; }
+.diag-shell .my__score b { font-family: var(--dg-en); font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; line-height: 1; color: var(--dg-bronze-hi); }
+.diag-shell .my__score span { font-size: 13px; color: var(--dg-dim); }
+.diag-shell .my__score em { border-radius: 0; padding: 2px 7px; font-family: var(--dg-en); font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.diag-shell .my__score em.up { background: rgba(184, 155, 106, .14); color: var(--dg-bronze-hi); }
+.diag-shell .my__score em.down { background: rgba(226, 167, 158, .12); color: var(--dg-err); }
+
+.diag-shell .empty { background: var(--dg-sub); border: 1px dashed var(--dg-line-strong); border-radius: 0; padding: clamp(28px, 4vw, 44px); }
+.diag-shell .empty h2 { font-size: var(--t-xl); font-weight: 700; letter-spacing: -.03em; margin-bottom: 8px; color: var(--dg-ivory); }
+.diag-shell .empty .muted { color: var(--dg-dim); }
+.diag-shell .empty .btn { margin-top: 22px; }
+.diag-shell .page-error .panel .btn-row { margin-top: 22px; gap: 10px; }
+
+@media (max-width: 640px) {
+  .diag-shell .my__head { align-items: stretch; gap: 14px; }
+  .diag-shell .my__head .btn-row .btn { flex: 1 1 auto; }
+  .diag-shell .my__list a { grid-template-columns: 1fr auto; grid-template-areas: "date score" "name name"; gap: 6px 12px; align-items: center; padding: 16px 2px; }
+  .diag-shell .my__date { grid-area: date; }
+  .diag-shell .my__name { grid-area: name; }
+  .diag-shell .my__score { grid-area: score; justify-content: flex-end; }
+  .diag-shell .my-gate .btn-row .btn { flex: 1 1 100%; }
+}
+
 /* ───────────────── 상담 시트 (ConsultSheet — App 바깥 형제라 body.diag-dark 로) ───────────────── */
 body.diag-dark .sheet-backdrop { background: rgba(0, 0, 0, .62); }
 body.diag-dark .sheet {

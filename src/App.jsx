@@ -49,10 +49,10 @@ export default function App() {
   const { pathname } = useLocation()
   const cleanPath = pathname.replace(/\/+$/, '')
   const isStock = cleanPath === '/stock'
-  // /diagnosis/new(2~6단계 설문) · /diagnosis/result/:id(이메일 게이트 + 결과)는
+  // /diagnosis/new(2~6단계 설문) · /diagnosis/result/:id(이메일 게이트 + 결과) · /my(내 진단 기록)는
   // 예전 알프스 헤더·푸터·플로팅 상담/주문 시트에서 완전히 떼어 내고,
   // /diagnosis 소개와 같은 다크·골드 껍데기(DiagShell)로 그립니다.
-  const isDiagApp = /^\/diagnosis\/(new|result(\/|$))/.test(cleanPath)
+  const isDiagApp = /^(\/diagnosis\/(new|result(\/|$))|\/my(\/|$))/.test(cleanPath)
   const [open, setOpen] = useState(false)
   const [buyOpen, setBuyOpen] = useState(false)
   // 주문서에 담을 상품. null 이면 기본 상품(오륜미네랄)으로 열립니다.

@@ -7,7 +7,11 @@ export default function MyDiagnoses() {
   const sessionEmail = useDiagEmail()
   const [input, setInput] = useState(sessionEmail)
   const [err, setErr] = useState('')
-  const list = useMemo(() => (sessionEmail ? listResults(sessionEmail).data : []), [sessionEmail])
+  const list = useMemo(() => {
+    if (!sessionEmail) return []
+    const r = listResults(sessionEmail)
+    return Array.isArray(r?.data) ? r.data.filter((x) => x && x.id) : []
+  }, [sessionEmail])
 
   const open = (e) => {
     e.preventDefault()
@@ -19,7 +23,7 @@ export default function MyDiagnoses() {
   // 이메일을 아직 입력하지 않았으면 먼저 이메일을 받습니다.
   if (!sessionEmail) {
     return (
-      <section className="section">
+      <section className="section my-gate">
         <div className="wrap" style={{ maxWidth: 640 }}>
           <div className="panel">
             <span className="kicker">내 매장 진단</span>
@@ -53,7 +57,7 @@ export default function MyDiagnoses() {
   }
 
   return (
-    <section className="section">
+    <section className="section my-page">
       <div className="wrap my">
         <div className="my__head">
           <div>
@@ -78,10 +82,12 @@ export default function MyDiagnoses() {
             {list.map((d, i) => {
               const prev = list[i + 1]?.total
               const diff = prev != null ? Number(d.total) - Number(prev) : null
+              const when = new Date(d.created_at)
+              const dateLabel = Number.isNaN(when.getTime()) ? '' : when.toLocaleDateString('ko-KR')
               return (
                 <li key={d.id}>
                   <Link to={`/diagnosis/result/${d.id}`}>
-                    <span className="my__date">{new Date(d.created_at).toLocaleDateString('ko-KR')}</span>
+                    <span className="my__date">{dateLabel}</span>
                     <span className="my__name"><b>{d.shop_name || '우리 가게'}</b><span>{categoryById(d.category)?.name}</span></span>
                     <span className="my__score">
                       <b>{d.total}점</b>
