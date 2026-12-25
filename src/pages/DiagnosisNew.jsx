@@ -100,11 +100,26 @@ export default function DiagnosisNew() {
   )
 }
 
+// "① 품질향상 · 상품·서비스의 품질을…"처럼 첫 ' · ' 앞의 항목명과 뒤의 설명을
+// 나눠 항목명(.q-term)은 골드·굵게, 설명(.q-desc)은 보통 굵기로 보여 줍니다.
+// ' · ' 구분자가 없는 질문은 글자 그대로 렌더합니다.
+function QuestionText({ text }) {
+  const i = text.indexOf(' · ')
+  if (i < 0) return text
+  return (
+    <>
+      <span className="q-term">{text.slice(0, i)}</span>{' '}
+      <span className="q-sep" aria-hidden="true">·</span>{' '}
+      <span className="q-desc">{text.slice(i + 3)}</span>
+    </>
+  )
+}
+
 function Question({ q, value, onChange, invalid }) {
   const id = `q-${q.id}`
   const label = (
     <span className="q__label" id={`${id}-l`}>
-      {q.q}
+      <QuestionText text={q.q} />
       {q.extraOf && <span className="q__tag">{q.extraOf} 맞춤</span>}
     </span>
   )
@@ -177,7 +192,7 @@ function Question({ q, value, onChange, invalid }) {
   const Tag = q.type === 'textarea' ? 'textarea' : 'input'
   return (
     <div className={`q field ${invalid ? 'q--invalid' : ''}`} id={id}>
-      <label htmlFor={`${id}-in`} className="q__label">{q.q}{q.required ? '' : ''}</label>
+      <label htmlFor={`${id}-in`} className="q__label"><QuestionText text={q.q} />{q.required ? '' : ''}</label>
       <Tag id={`${id}-in`} value={value || ''} maxLength={q.max} placeholder={q.placeholder} onChange={(e) => onChange(e.target.value)} rows={q.type === 'textarea' ? 3 : undefined} />
     </div>
   )
