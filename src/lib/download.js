@@ -12,6 +12,8 @@ async function capture(el) {
       onclone: (doc) => {
         const c = doc.querySelector('[data-capture]')
         if (!c) return
+        // 접어 둔 상세(강점 전체 보기 · 상세 리포트)도 PDF·이미지에 모두 담기도록 펼칩니다.
+        c.querySelectorAll('details').forEach((d) => { d.open = true })
         const box = c.getBoundingClientRect()
         marks = [...c.querySelectorAll('[data-break]')].map((b) => (b.getBoundingClientRect().top - box.top) / box.height)
       },

@@ -538,3 +538,378 @@ body.diag-dark .sheet__more { color: #C9AC7C; text-decoration: underline; text-u
   .diag-shell .report__block, .diag-shell .find { break-inside: avoid; }
   .diag-shell .report__head { border-bottom-color: #111 !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   결과: D-2안 — 대형 약점 카드 · 7각 레이더 중심형
+   첫 화면 요약(점수·레이더·1순위 약점·액션 스트립) → 구분선 → 스크롤 상세
+   ═══════════════════════════════════════════════════════════════ */
+.diag-shell .result-page > .wrap { max-width: 860px; }
+.diag-shell .report-wrap.d2-wrap { background: transparent; border: 0; border-radius: 0; padding: 0; margin-top: 0; }
+.diag-shell .report-wrap.d2-wrap.is-capturing { background: #0A0B0D; border: 0; width: 900px; max-width: none; padding: 36px 40px 40px; margin: 0; }
+
+.diag-shell .report.d2 {
+  --d2-bg: #0A0B0D;
+  --d2-card: #121318;
+  --d2-line: #1E2128;
+  --d2-line-2: #262A33;
+  --d2-line-3: #22252C;
+  --d2-ink: #F6F4EE;
+  --d2-h1: #F8F6F0;
+  --d2-hook: #DAD7CF;
+  --d2-meta: #8B909C;
+  --d2-sub: #9BA0AB;
+  --d2-dim: #6C717C;
+  --d2-gold: #D4B886;
+  --d2-mint: #4CC9A0;
+  --d2-coral: #F07178;
+  --d2-note-bg: #0E0F13;
+  --d2-note-line: #1C1F26;
+  --d2-weak-ink: #260A0C;
+  --d2-weak-chip: #FFD9DB;
+  --d2-weak-badge-ink: #FFE1E2;
+  --d2-weak-tag: #F29AA0;
+  --d2-weak-tag-line: #8A3E47;
+  --d2-good-label: #7FD3B8;
+  --d2-good-sub: #7D8B87;
+  --d2-track: #0F1015;
+  --d2-track-line: #272A33;
+  --d2-track-text: #C6CAD3;
+  display: block;
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--d2-ink);
+  font-family: var(--font);
+  letter-spacing: -.01em;
+}
+.diag-shell .report.d2 i, .diag-shell .report.d2 em { font-style: normal; }
+.diag-shell .report.d2 p { margin: 0; }
+.diag-shell .report.d2 h1, .diag-shell .report.d2 h2 { margin: 0; color: inherit; }
+
+/* ── 상단: 브랜드 · 진단일 ── */
+.diag-shell .d2-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 20px; }
+.diag-shell .d2-topbar__brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.diag-shell .d2-topbar__logo { font-family: var(--dg-en); font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--d2-gold); line-height: 1; }
+.diag-shell .d2-topbar__sep { width: 1px; height: 9px; background: #2D3038; flex: none; }
+.diag-shell .d2-topbar__name { font-size: 11px; font-weight: 500; color: var(--d2-sub); letter-spacing: .01em; white-space: nowrap; }
+.diag-shell .d2-topbar__date { font-size: 11px; font-weight: 500; color: var(--d2-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ── 가게명 · 훅 헤드라인 ── */
+.diag-shell .d2-shop { margin-top: 10px; }
+.diag-shell .d2-shop__meta { display: flex; flex-wrap: wrap; align-items: center; font-size: 11.5px; font-weight: 600; color: var(--d2-meta); letter-spacing: .01em; line-height: 1.3; }
+.diag-shell .d2-shop__meta i { color: #4E535E; margin: 0 5px; }
+.diag-shell .d2-shop h1 { margin-top: 3px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; color: var(--d2-h1); word-break: keep-all; }
+.diag-shell .d2-shop__hook { margin-top: 5px; font-size: 15.5px; font-weight: 700; letter-spacing: -.025em; line-height: 1.3; color: var(--d2-hook); word-break: keep-all; }
+.diag-shell .d2-shop__hook b { font-weight: 800; color: var(--d2-coral); }
+
+/* ── 초대형 점수 + 콤팩트 배지 카드 ── */
+.diag-shell .d2-hero { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.diag-shell .d2-score { display: flex; flex-direction: column; min-width: 0; padding-left: 2px; }
+.diag-shell .d2-score__cap { font-size: 11.5px; font-weight: 700; color: var(--d2-meta); letter-spacing: .01em; line-height: 1.2; }
+.diag-shell .d2-score__num { margin-top: 2px; display: flex; align-items: baseline; gap: 4px; line-height: 1; font-variant-numeric: tabular-nums; }
+.diag-shell .d2-score__num .n { font-family: var(--font); font-size: 126px; font-weight: 800; letter-spacing: -.06em; line-height: .84; color: var(--d2-h1); }
+.diag-shell .d2-score__num.is-3 .n { font-size: 94px; }
+.diag-shell .d2-score__num .u { font-size: 25px; font-weight: 800; color: var(--d2-gold); letter-spacing: -.02em; }
+.diag-shell .d2-score__foot { margin-top: 8px; font-size: 11px; font-weight: 600; color: var(--d2-sub); letter-spacing: -.005em; line-height: 1.3; word-break: keep-all; }
+.diag-shell .d2-score__foot b { color: var(--d2-mint); font-weight: 800; }
+.diag-shell .d2-score__foot i { color: var(--d2-coral); font-weight: 800; }
+.diag-shell .d2-delta { margin-top: 6px; align-self: flex-start; font-size: 10.5px; padding: 2px 8px; border-radius: 0; }
+
+.diag-shell .d2-badge { flex: none; width: 132px; background: var(--d2-card); border: 1px solid var(--d2-line-2); border-radius: 20px; padding: 12px 11px 11px; display: flex; flex-direction: column; gap: 5px; }
+.diag-shell .d2-badge__grade { align-self: flex-start; font-size: 10.5px; font-weight: 800; color: var(--d2-mint); background: rgba(76,201,160,.13); border: 1px solid rgba(76,201,160,.32); border-radius: 999px; padding: 4px 9px 4.5px; line-height: 1.15; letter-spacing: .005em; white-space: nowrap; }
+.diag-shell .d2-badge__struct { display: flex; align-items: baseline; gap: 5px; line-height: 1; font-variant-numeric: tabular-nums; }
+.diag-shell .d2-badge__struct em { font-size: 9.5px; font-weight: 600; color: var(--d2-meta); letter-spacing: .005em; }
+.diag-shell .d2-badge__struct b { font-size: 25px; font-weight: 800; color: var(--d2-gold); letter-spacing: -.03em; line-height: 1; }
+.diag-shell .d2-badge__sub { font-size: 8.5px; font-weight: 500; color: #666B76; line-height: 1.25; white-space: nowrap; }
+.diag-shell .d2-badge__bar { height: 7px; border-radius: 5px; display: flex; gap: 2px; overflow: hidden; margin-top: 1px; }
+.diag-shell .d2-badge__bar i { display: block; height: 7px; border-radius: 4px; }
+.diag-shell .d2-badge__bar .pow { background: var(--d2-mint); }
+.diag-shell .d2-badge__bar .load { min-width: 8px; background: var(--d2-coral); }
+.diag-shell .d2-badge__legend { display: flex; justify-content: space-between; font-size: 8px; font-weight: 600; color: var(--d2-meta); line-height: 1.2; }
+.diag-shell .d2-badge__legend b { font-weight: 800; }
+.diag-shell .d2-badge__legend .pow b { color: var(--d2-mint); }
+.diag-shell .d2-badge__legend .load b { color: var(--d2-coral); }
+
+/* ── 중단 비대칭 벤토: 레이더 + 1순위 약점 카드 ── */
+.diag-shell .d2-mid { display: grid; grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr); gap: 10px; margin-top: 12px; align-items: stretch; }
+.diag-shell .d2-radar { background: var(--d2-card); border: 1px solid var(--d2-line); border-radius: 24px; padding: 12px 9px 11px; display: flex; flex-direction: column; min-width: 0; }
+.diag-shell .d2-radar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 0 4px; }
+.diag-shell .d2-radar__head span:first-child { font-size: 11px; font-weight: 700; color: #E9E7E1; letter-spacing: -.01em; white-space: nowrap; }
+.diag-shell .d2-radar__head span:last-child { font-size: 8.5px; font-weight: 500; color: #666B76; white-space: nowrap; }
+.diag-shell .d2-radar__svg { display: block; width: 100%; height: auto; margin: 2px 0 0; }
+.diag-shell .d2-radar__legend { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding-top: 2px; }
+.diag-shell .d2-radar__legend span { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 600; color: var(--d2-sub); line-height: 1.2; white-space: nowrap; }
+.diag-shell .d2-radar__legend i { width: 7px; height: 7px; border-radius: 2px; display: block; flex: none; }
+.diag-shell .d2-radar__note { margin-top: 7px; padding: 8px 9px; border-radius: 12px; background: var(--d2-note-bg); border: 1px solid var(--d2-note-line); font-size: 9.5px; font-weight: 500; color: var(--d2-meta); line-height: 1.4; letter-spacing: -.005em; word-break: keep-all; }
+.diag-shell .d2-radar__note b { color: var(--d2-mint); font-weight: 800; }
+.diag-shell .d2-radar__note i { color: var(--d2-coral); font-weight: 800; }
+
+.diag-shell .d2-weakcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.diag-shell .d2-weak { flex: 1 1 auto; background: var(--d2-coral); border-radius: 24px; padding: 12px 11px 11px; color: var(--d2-weak-ink); display: flex; flex-direction: column; min-width: 0; }
+.diag-shell .d2-weak__chip { align-self: flex-start; background: var(--d2-weak-ink); color: var(--d2-weak-chip); font-size: 9px; font-weight: 800; padding: 4px 7px 4.5px; border-radius: 7px; letter-spacing: .005em; line-height: 1.15; white-space: nowrap; }
+.diag-shell .d2-weak__rank { margin-top: 5px; font-size: 9px; font-weight: 700; color: rgba(38,10,12,.62); line-height: 1.2; }
+.diag-shell .d2-weak__name { margin-top: 6px; font-size: 14px; font-weight: 800; letter-spacing: -.015em; line-height: 1.15; color: var(--d2-weak-ink); word-break: keep-all; overflow-wrap: anywhere; }
+.diag-shell .d2-weak__score { margin-top: 1px; display: flex; align-items: baseline; gap: 2px; line-height: .9; }
+.diag-shell .d2-weak__score .n { font-size: 46px; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; line-height: .95; color: var(--d2-weak-ink); }
+.diag-shell .d2-weak__score .u { font-size: 13px; font-weight: 800; color: var(--d2-weak-ink); }
+.diag-shell .d2-weak__why { margin: 6px 0 8px; font-size: 9.5px; font-weight: 600; color: rgba(38,10,12,.78); line-height: 1.35; letter-spacing: -.01em; word-break: keep-all; }
+.diag-shell .d2-weak__badge { margin-top: auto; display: flex; align-items: center; gap: 5px; background: var(--d2-weak-ink); color: var(--d2-weak-badge-ink); border-radius: 10px; padding: 6px 8px; font-size: 9.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; min-width: 0; }
+.diag-shell .d2-weak__badge svg { flex: none; }
+.diag-shell .d2-weak__badge span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.diag-shell .d2-good { flex: 0 0 auto; background: rgba(76,201,160,.08); border: 1px solid rgba(76,201,160,.28); border-radius: 24px; padding: 10px 11px 11px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.diag-shell .d2-good__label { font-size: 9.5px; font-weight: 700; color: var(--d2-good-label); letter-spacing: .01em; line-height: 1.2; }
+.diag-shell .d2-good__value { margin-top: 2px; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
+.diag-shell .d2-good__value .n { font-size: 28px; font-weight: 800; letter-spacing: -.03em; color: var(--d2-mint); font-variant-numeric: tabular-nums; line-height: .95; }
+.diag-shell .d2-good__value .u { font-size: 11px; font-weight: 800; color: var(--d2-mint); }
+.diag-shell .d2-good__sub { margin-top: 2px; font-size: 8.5px; font-weight: 500; color: var(--d2-good-sub); line-height: 1.3; word-break: keep-all; }
+
+/* ── 하단 첫 화면 액션 스트립 ── */
+.diag-shell .d2-strip { margin-top: 12px; background: var(--d2-card); border: 1px solid var(--d2-line-2); border-radius: 20px; display: flex; align-items: center; padding: 11px 12px; min-height: 86px; }
+.diag-shell .d2-strip__side { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.diag-shell .d2-strip__side--todo { align-items: flex-end; text-align: right; }
+.diag-shell .d2-strip__label { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: .01em; line-height: 1.2; white-space: nowrap; }
+.diag-shell .d2-strip__label svg { flex: none; }
+.diag-shell .d2-strip__side--miss .d2-strip__label { color: #FF9CA2; }
+.diag-shell .d2-strip__side--todo .d2-strip__label { color: var(--d2-gold); }
+.diag-shell .d2-strip__val { display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 800; letter-spacing: -.015em; color: var(--d2-h1); line-height: 1.25; word-break: keep-all; }
+.diag-shell .d2-strip__side--todo .d2-strip__val { justify-content: flex-end; }
+.diag-shell .d2-strip__arrow { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(212,184,134,.12); border: 1px solid rgba(212,184,134,.32); display: flex; align-items: center; justify-content: center; margin: 0 7px; }
+.diag-shell .d2-strip__arrow svg { flex: none; }
+.diag-shell .d2-todo__box { width: 14px; height: 14px; border-radius: 4px; border: 1.7px solid var(--d2-gold); display: block; flex: none; }
+.diag-shell .d2-strip__sub { font-size: 8.5px; font-weight: 500; color: #666B76; line-height: 1.3; word-break: keep-all; }
+
+/* ── 구분선: 왜 N점인지 아래에서 확인하기 ── */
+.diag-shell .d2-cue { width: 100%; display: flex; align-items: center; justify-content: center; gap: 5px; height: 40px; margin: 12px 0 0; padding: 0 10px; border: 0; border-top: 1px solid var(--d2-line-3); border-bottom: 1px solid var(--d2-line-3); background: #0D0E12; font-family: var(--font); font-size: 11.5px; font-weight: 600; color: #A7ACB6; letter-spacing: -.005em; cursor: pointer; }
+.diag-shell .d2-cue:hover { color: var(--d2-ink); }
+.diag-shell .d2-cue svg { display: block; flex: none; }
+
+/* ── 스크롤 상세 ── */
+.diag-shell .d2-detail { padding: 12px 0 4px; display: flex; flex-direction: column; gap: 16px; }
+.diag-shell .d2-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; margin-bottom: 6px; }
+.diag-shell .d2-sec__head h2 { font-size: 13.5px; font-weight: 800; letter-spacing: -.025em; color: #F3F1EB; line-height: 1.3; }
+.diag-shell .d2-sec__head span { flex: none; font-size: 10px; font-weight: 600; color: var(--d2-dim); white-space: nowrap; }
+.diag-shell .d2-empty { padding: 14px 12px; border: 1px dashed var(--d2-line-2); border-radius: 14px; font-size: 11.5px; color: var(--d2-sub); line-height: 1.5; }
+
+.diag-shell .d2-finds { display: flex; flex-direction: column; gap: 6px; }
+.diag-shell .d2-find { background: var(--d2-card); border: 1px solid var(--d2-line); border-radius: 16px; padding: 8px 12px 9px; }
+.diag-shell .d2-find--weak { border-left: 3px solid var(--d2-coral); padding-left: 10px; }
+.diag-shell .d2-find--miss { border: 1px dashed #4A2A31; }
+.diag-shell .d2-find__top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.diag-shell .d2-find__tag { font-size: 9.5px; font-weight: 800; padding: 3px 6px 3.5px; border-radius: 6px; line-height: 1.15; white-space: nowrap; }
+.diag-shell .d2-find__tag--coral { background: var(--d2-coral); color: var(--d2-weak-ink); }
+.diag-shell .d2-find__tag--ghost { border: 1px solid var(--d2-weak-tag-line); color: var(--d2-weak-tag); background: rgba(240,113,120,.10); }
+.diag-shell .d2-find__area { font-size: 10px; font-weight: 600; color: var(--d2-meta); letter-spacing: -.005em; }
+.diag-shell .d2-find__when { margin-left: auto; font-size: 9.5px; font-weight: 700; color: var(--d2-gold); border: 1px solid rgba(212,184,134,.35); padding: 2px 6px 2.5px; border-radius: 6px; white-space: nowrap; line-height: 1.15; }
+.diag-shell .d2-find__what { margin-top: 4px; font-size: 12.5px; font-weight: 700; letter-spacing: -.015em; line-height: 1.38; color: #F3F1EB; word-break: keep-all; }
+.diag-shell .d2-find__fix { margin-top: 2px; font-size: 10.5px; font-weight: 500; letter-spacing: -.01em; line-height: 1.42; color: #A7ACB6; word-break: keep-all; }
+.diag-shell .d2-find__fix b { font-weight: 700; color: #DFE3E9; margin-right: 4px; }
+
+.diag-shell .d2-strength { margin-top: 0; }
+.diag-shell .d2-strows { list-style: none; margin: 0; padding: 0; }
+.diag-shell .d2-strows li { display: flex; align-items: flex-start; gap: 11px; padding: 7px 0; border-bottom: 1px solid var(--d2-note-line); }
+.diag-shell .d2-strows li:last-child { border-bottom: 0; }
+.diag-shell .d2-strows > li > b { width: 36px; flex: none; font-size: 19px; font-weight: 800; letter-spacing: -.03em; color: var(--d2-mint); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.diag-shell .d2-strows > li > div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.diag-shell .d2-strows span { font-size: 11.5px; font-weight: 700; color: #F0EEE8; letter-spacing: -.01em; line-height: 1.25; }
+.diag-shell .d2-strows em { font-size: 10px; font-weight: 500; color: var(--d2-meta); letter-spacing: -.01em; line-height: 1.35; word-break: keep-all; }
+.diag-shell .d2-more { margin-top: 6px; }
+.diag-shell .d2-more > summary { list-style: none; cursor: pointer; width: 100%; min-height: 34px; border-radius: 12px; border: 1px solid var(--d2-track-line); background: var(--d2-track); color: var(--d2-track-text); font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 5px; letter-spacing: -.005em; }
+.diag-shell .d2-more > summary::-webkit-details-marker { display: none; }
+.diag-shell .d2-more > summary svg { flex: none; transition: transform .2s ease; }
+.diag-shell .d2-more[open] > summary svg { transform: rotate(180deg); }
+.diag-shell .d2-more__less { display: none; }
+.diag-shell .d2-more[open] .d2-more__more { display: none; }
+.diag-shell .d2-more[open] .d2-more__less { display: inline; }
+.diag-shell .d2-strows--rest { margin-top: 4px; border-top: 1px solid var(--d2-note-line); }
+
+/* ── 접이식 상세 리포트 ── */
+.diag-shell .d2-deep { margin-top: 0; border: 1px solid #22252D; background: var(--d2-card); border-radius: 20px; }
+.diag-shell .d2-deep > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 13px 13px; }
+.diag-shell .d2-deep > summary::-webkit-details-marker { display: none; }
+.diag-shell .d2-deep__title { flex: none; font-size: 12.5px; font-weight: 800; color: #F3F1EB; letter-spacing: -.02em; white-space: nowrap; }
+.diag-shell .d2-deep__desc { flex: 1 1 auto; min-width: 0; font-size: 9.5px; font-weight: 500; color: #7C818C; line-height: 1.35; word-break: keep-all; }
+.diag-shell .d2-deep__chev { flex: none; margin-left: auto; color: var(--d2-gold); transition: transform .2s ease; }
+.diag-shell .d2-deep[open] .d2-deep__chev { transform: rotate(180deg); }
+.diag-shell .d2-deep__body { padding: 14px 13px 16px; border-top: 1px solid var(--d2-note-line); display: flex; flex-direction: column; gap: 20px; }
+.diag-shell .d2-deep__summary { font-size: 12.5px; font-weight: 700; line-height: 1.5; letter-spacing: -.015em; color: #F3F1EB; word-break: keep-all; }
+.diag-shell .d2-deep h3 { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; color: #E9E7E1; }
+.diag-shell .d2-deep .report__note, .diag-shell .d2-deep .muted { font-size: 10px; line-height: 1.5; color: var(--d2-sub); }
+.diag-shell .d2-deep .bars--report li { font-size: 11px; grid-template-columns: 76px 1fr 26px 50px; gap: 8px; }
+.diag-shell .d2-deep .kv { font-size: 11.5px; line-height: 1.5; }
+.diag-shell .d2-deep .pcell { padding: 10px; border-radius: 0; }
+.diag-shell .d2-deep .pcell b { font-size: 12px; }
+.diag-shell .d2-deep .pcell p { font-size: 10.5px; }
+.diag-shell .d2-deep .pcell__k { font-size: 9.5px; }
+.diag-shell .d2-deep .ladder { margin-top: 10px; }
+.diag-shell .d2-deep .ladder__step { padding: 9px 10px; }
+.diag-shell .d2-deep .plan-col { padding: 10px 12px 0 0; }
+.diag-shell .d2-deep .plan-col h4 { font-size: 11.5px; margin-bottom: 6px; }
+.diag-shell .d2-deep .plan-col li { font-size: 11px; line-height: 1.45; }
+.diag-shell .d2-deep .plan-cols { margin-top: 0; }
+.diag-shell .d2-deep .report__two { gap: 18px; }
+.diag-shell .d2-deep .worry { padding: 10px 12px; font-size: 11.5px; }
+.diag-shell .d2-deep .report__mineral > div { padding: 14px; gap: 6px; }
+.diag-shell .d2-deep .report__mineral p { font-size: 11.5px; line-height: 1.5; }
+.diag-shell .d2-deep .vs__top { margin: 6px 0 12px; gap: 12px; }
+.diag-shell .d2-deep .vs__num { font-size: 30px; }
+.diag-shell .d2-deep .vs__top p { font-size: 11px; line-height: 1.5; }
+.diag-shell .d2-deep .vs__part { padding: 10px; }
+.diag-shell .d2-deep .vs__part h4 { font-size: 11.5px; margin-bottom: 6px; }
+.diag-shell .d2-deep .vs__part li { font-size: 11px; grid-template-columns: 1fr auto 2.8em; gap: 6px; }
+.diag-shell .d2-deep .vs__levers { font-size: 11px; }
+.diag-shell .d2-deep .vs__levers p { font-size: 10.5px; }
+.diag-shell .d2-deep .report__foot { font-size: 9.5px; padding-top: 12px; line-height: 1.5; }
+
+/* 하단 상담 카드 보조 문구 */
+.diag-shell .result-next__legal { flex: 1 1 100%; text-align: center; font-size: 9.5px; font-weight: 500; color: #5E636E; letter-spacing: -.005em; line-height: 1.3; margin-top: -8px; }
+
+/* ── 모바일 결과 상단 바 컴팩트(첫 화면에 D-2 요약이 들어오도록) ── */
+@media (max-width: 700px) {
+  .diag-shell .result-page { padding: 14px 0 clamp(48px, 8vw, 72px); }
+  .diag-shell .result-bar { align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .diag-shell .result-bar > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+  .diag-shell .result-bar .muted { font-size: 11px; margin-bottom: 0; }
+  .diag-shell .result-bar__lock { font-size: 11px; line-height: 1.4; }
+  .diag-shell .result-bar .btn-row { gap: 6px; width: 100%; }
+  .diag-shell .result-bar .btn { min-height: 36px; padding: 0 10px; font-size: 12.5px; flex: 1 1 0; white-space: nowrap; }
+}
+
+/* ── 데스크톱: 760px 중앙 정렬 + 여유 있는 D-2 치수 ── */
+@media (min-width: 720px) {
+  .diag-shell .d2-topbar { height: 24px; }
+  .diag-shell .d2-topbar__logo { font-size: 13px; }
+  .diag-shell .d2-topbar__name, .diag-shell .d2-topbar__date { font-size: 12px; }
+  .diag-shell .d2-shop { margin-top: 14px; }
+  .diag-shell .d2-shop__meta { font-size: 12.5px; }
+  .diag-shell .d2-shop h1 { font-size: 34px; }
+  .diag-shell .d2-shop__hook { font-size: 18px; }
+  .diag-shell .d2-hero { margin-top: 14px; gap: 20px; }
+  .diag-shell .d2-score__cap { font-size: 13px; }
+  .diag-shell .d2-score__num .n { font-size: 150px; }
+  .diag-shell .d2-score__num.is-3 .n { font-size: 112px; }
+  .diag-shell .d2-score__num .u { font-size: 30px; }
+  .diag-shell .d2-score__foot { font-size: 12.5px; }
+  .diag-shell .d2-badge { width: 190px; padding: 16px 16px 14px; border-radius: 24px; gap: 8px; }
+  .diag-shell .d2-badge__grade { font-size: 12px; padding: 5px 11px; }
+  .diag-shell .d2-badge__struct em { font-size: 11px; }
+  .diag-shell .d2-badge__struct b { font-size: 34px; }
+  .diag-shell .d2-badge__sub { font-size: 10px; }
+  .diag-shell .d2-badge__bar { height: 8px; }
+  .diag-shell .d2-badge__bar i { height: 8px; }
+  .diag-shell .d2-badge__legend { font-size: 9.5px; }
+  .diag-shell .d2-mid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+  .diag-shell .d2-radar { padding: 16px 14px 14px; border-radius: 28px; }
+  .diag-shell .d2-radar__head { padding: 0 6px; }
+  .diag-shell .d2-radar__head span:first-child { font-size: 13px; }
+  .diag-shell .d2-radar__head span:last-child { font-size: 10px; }
+  .diag-shell .d2-radar__legend span { font-size: 10.5px; }
+  .diag-shell .d2-radar__note { font-size: 11px; padding: 10px 12px; margin-top: 8px; }
+  .diag-shell .d2-weakcol { gap: 14px; }
+  .diag-shell .d2-weak { padding: 18px 18px 16px; border-radius: 28px; }
+  .diag-shell .d2-weak__chip { font-size: 11px; padding: 5px 9px; }
+  .diag-shell .d2-weak__rank { font-size: 10.5px; margin-top: 7px; }
+  .diag-shell .d2-weak__name { font-size: 20px; margin-top: 8px; }
+  .diag-shell .d2-weak__score .n { font-size: 66px; }
+  .diag-shell .d2-weak__score .u { font-size: 17px; }
+  .diag-shell .d2-weak__why { font-size: 11.5px; margin: 8px 0 10px; }
+  .diag-shell .d2-weak__badge { font-size: 11.5px; padding: 8px 10px; border-radius: 12px; }
+  .diag-shell .d2-good { padding: 16px 18px; border-radius: 28px; }
+  .diag-shell .d2-good__label { font-size: 11.5px; }
+  .diag-shell .d2-good__value .n { font-size: 38px; }
+  .diag-shell .d2-good__value .u { font-size: 14px; }
+  .diag-shell .d2-good__sub { font-size: 10.5px; }
+  .diag-shell .d2-strip { min-height: 96px; padding: 14px 18px; border-radius: 24px; margin-top: 16px; }
+  .diag-shell .d2-strip__label { font-size: 11.5px; }
+  .diag-shell .d2-strip__val { font-size: 17px; }
+  .diag-shell .d2-strip__sub { font-size: 10.5px; }
+  .diag-shell .d2-strip__arrow { width: 36px; height: 36px; margin: 0 14px; }
+  .diag-shell .d2-todo__box { width: 17px; height: 17px; }
+  .diag-shell .d2-cue { height: 46px; font-size: 13px; margin-top: 16px; }
+  .diag-shell .d2-detail { padding: 16px 0 4px; gap: 20px; }
+  .diag-shell .d2-sec__head h2 { font-size: 16px; }
+  .diag-shell .d2-sec__head span { font-size: 11.5px; }
+  .diag-shell .d2-finds { gap: 8px; }
+  .diag-shell .d2-find { padding: 12px 16px 13px; border-radius: 18px; }
+  .diag-shell .d2-find--weak { padding-left: 14px; }
+  .diag-shell .d2-find__tag { font-size: 11px; padding: 4px 8px; }
+  .diag-shell .d2-find__area { font-size: 11.5px; }
+  .diag-shell .d2-find__when { font-size: 11px; }
+  .diag-shell .d2-find__what { font-size: 14.5px; }
+  .diag-shell .d2-find__fix { font-size: 12.5px; }
+  .diag-shell .d2-strows > li > b { font-size: 24px; width: 44px; }
+  .diag-shell .d2-strows span { font-size: 14px; }
+  .diag-shell .d2-strows em { font-size: 12px; }
+  .diag-shell .d2-more > summary { min-height: 40px; font-size: 13px; }
+  .diag-shell .d2-deep > summary { padding: 17px 18px; }
+  .diag-shell .d2-deep__title { font-size: 15px; }
+  .diag-shell .d2-deep__desc { font-size: 11.5px; }
+  .diag-shell .d2-deep__body { padding: 18px 20px 22px; gap: 24px; }
+  .diag-shell .d2-deep__summary { font-size: 15px; }
+  .diag-shell .d2-deep h3 { font-size: 15px; }
+  .diag-shell .d2-deep .report__note, .diag-shell .d2-deep .muted { font-size: 12px; }
+  .diag-shell .d2-deep .bars--report li { font-size: 13px; grid-template-columns: 96px 1fr 30px 64px; gap: 10px; }
+  .diag-shell .d2-deep .kv { font-size: 13px; }
+  .diag-shell .d2-deep .pcell { padding: 14px; }
+  .diag-shell .d2-deep .pcell b { font-size: 14px; }
+  .diag-shell .d2-deep .pcell p { font-size: 12px; }
+  .diag-shell .d2-deep .pcell__k { font-size: 11px; }
+  .diag-shell .d2-deep .ladder__step { padding: 12px 14px; }
+  .diag-shell .d2-deep .plan-col { padding: 14px 16px 0 0; }
+  .diag-shell .d2-deep .plan-col h4 { font-size: 14px; }
+  .diag-shell .d2-deep .plan-col li { font-size: 13px; }
+  .diag-shell .d2-deep .worry { padding: 14px 16px; font-size: 13.5px; }
+  .diag-shell .d2-deep .report__mineral > div { padding: 18px; }
+  .diag-shell .d2-deep .report__mineral p { font-size: 13px; }
+  .diag-shell .d2-deep .vs__num { font-size: 44px; }
+  .diag-shell .d2-deep .vs__top p { font-size: 13px; }
+  .diag-shell .d2-deep .vs__part { padding: 14px; }
+  .diag-shell .d2-deep .vs__part h4 { font-size: 14px; }
+  .diag-shell .d2-deep .vs__part li { font-size: 13px; gap: 10px; }
+  .diag-shell .d2-deep .vs__levers { font-size: 13px; }
+  .diag-shell .d2-deep .vs__levers p { font-size: 12px; }
+  .diag-shell .d2-deep .report__foot { font-size: 11px; }
+}
+
+/* ── D-2 인쇄(PDF) — 흰 배경·검정 글씨 ── */
+@media print {
+  .diag-shell .report.d2 {
+    --d2-card: #fff; --d2-line: #bbb; --d2-line-2: #bbb; --d2-line-3: #bbb;
+    --d2-ink: #111; --d2-h1: #111; --d2-hook: #222; --d2-meta: #444; --d2-sub: #444; --d2-dim: #666;
+    --d2-gold: #6B5426; --d2-mint: #1F6B4E; --d2-coral: #B23A40;
+    --d2-note-bg: #f5f5f5; --d2-note-line: #bbb;
+    --d2-weak-tag: #8A2E35; --d2-weak-tag-line: #B23A40;
+    --d2-good-label: #1F6B4E; --d2-good-sub: #444;
+    --d2-track: #f5f5f5; --d2-track-line: #bbb; --d2-track-text: #222;
+  }
+  .diag-shell .report-wrap.d2-wrap { background: #fff !important; padding: 0 !important; width: auto !important; }
+  .diag-shell .d2-cue { display: none !important; }
+  .diag-shell .d2-weak, .diag-shell .d2-weak__chip, .diag-shell .d2-weak__badge, .diag-shell .d2-badge__grade,
+  .diag-shell .d2-good, .diag-shell .d2-find, .diag-shell .d2-radar, .diag-shell .d2-strip, .diag-shell .d2-deep {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .diag-shell .d2-weak { background: #F6CDD0 !important; }
+  .diag-shell .d2-weak__chip { background: #260A0C !important; color: #FFD9DB !important; }
+  .diag-shell .d2-weak__badge { background: #260A0C !important; color: #FFE1E2 !important; }
+  .diag-shell .d2-weak__name, .diag-shell .d2-weak__score .n, .diag-shell .d2-weak__score .u,
+  .diag-shell .d2-weak__why, .diag-shell .d2-weak__rank { color: #260A0C !important; }
+  .diag-shell .d2-find, .diag-shell .d2-strip, .diag-shell .d2-deep, .diag-shell .d2-badge, .diag-shell .d2-good {
+    background: #fff !important; border-color: #bbb !important;
+  }
+  /* 레이더 카드는 SVG 색이 화면용 hex라 인쇄에서도 다크 유지 */
+  .diag-shell .d2-radar { background: #121318 !important; border-color: #262A33 !important; }
+  .diag-shell .d2-radar__head span:first-child { color: #E9E7E1 !important; }
+  .diag-shell .d2-radar__head span:last-child { color: #8B909C !important; }
+  .diag-shell .d2-radar__legend span { color: #C6CAD3 !important; }
+  .diag-shell .d2-radar__note { background: #1A1C22 !important; border-color: #2A2D35 !important; color: #C6CAD3 !important; }
+  .diag-shell .d2-radar__note b { color: #4CC9A0 !important; }
+  .diag-shell .d2-radar__note i { color: #F07178 !important; }
+  .diag-shell .d2-badge__bar .pow { background: #1F6B4E !important; }
+  .diag-shell .d2-badge__bar .load { background: #B23A40 !important; }
+  .diag-shell .d2-deep__body { border-top-color: #bbb !important; }
+  .diag-shell .d2-deep h3, .diag-shell .d2-sec__head h2, .diag-shell .d2-find__what, .diag-shell .d2-strip__val { color: #111 !important; }
+  .diag-shell .d2-deep__desc, .diag-shell .d2-find__fix, .diag-shell .d2-strows em, .diag-shell .d2-strip__sub { color: #555 !important; }
+  .diag-shell .d2-find__tag--coral { background: #B23A40 !important; color: #fff !important; }
+  .diag-shell .d2-find__tag--ghost { color: #8A2E35 !important; border-color: #B23A40 !important; }
+  .diag-shell .d2-empty { color: #444 !important; border-color: #bbb !important; }
+  .diag-shell .d2-find, .diag-shell .d2-sec, .diag-shell .d2-deep { break-inside: avoid; }
+}

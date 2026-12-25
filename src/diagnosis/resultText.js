@@ -47,11 +47,11 @@ export function resultText(r, createdAt) {
     r.strengths.forEach((x) => L.push(`- ${x.text}`))
   }
   if (r.missing?.length) {
-    L.push('', '없는 것')
+    L.push('', '놓친 부분')
     r.missing.forEach((x) => L.push(`- ${x.text}${x.fix ? ` → ${x.fix}` : ''}`))
   }
   if (r.weak?.length) {
-    L.push('', '부족해서 보완할 것')
+    L.push('', '보완할 것')
     r.weak.forEach((x) => L.push(`- ${x.text}${x.fix ? ` → ${x.fix}` : ''}`))
   }
   const plan = r.plan || {}

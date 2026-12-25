@@ -177,18 +177,19 @@ export default function DiagnosisResult() {
         </div>
         {note && <p className="ok" role="status">{note}</p>}
 
-        <div ref={ref} className="report-wrap">
+        <div ref={ref} className="report-wrap d2-wrap">
           <Report r={row.result} createdAt={row.created_at} delta={delta} />
         </div>
 
         <div className="result-next">
           <div>
             <h2>내 매장 개선방향 상담</h2>
-            <p className="muted">진단 결과를 보고 궁금한 점이나 어디부터 손대면 좋을지 편하게 문의해 주세요.</p>
+            <p className="muted">진단에서 짚은 1순위 약점부터 무엇을, 어떤 순서로 손볼지 함께 정리합니다.</p>
           </div>
           <div className="btn-row">
             <button className="btn btn--primary" onClick={consult.open}>내 매장 개선방향 상담받기</button>
           </div>
+          <p className="result-next__legal">자가진단 참고용 · 매출·성과를 보장하지 않습니다</p>
         </div>
 
         <div className="result-foot">
