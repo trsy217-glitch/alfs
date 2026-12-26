@@ -26,6 +26,7 @@
 - 홍보 영상: `video/`(Remotion 별도 프로젝트) → 결과물 `public/video/*` → `src/components/PromoVideo.jsx`가 오륜미네랄 첫 화면에 재생
 - 영상 만들기: `/video-maker` → 첫 화면은 오륜미네랄 샘플 영상 파일(`public/video/*`) 그대로. 새 상품은 `src/videomaker/adScene.js`(참고 코드 제품 광고 템플릿을 캔버스로 옮김), `CutResult.jsx`+`cutout.js`(자동 누끼, 결과만 표시), `ocr.js`(설명서 사진 글자), `recorder.js`, `saveFile.js`(PC 다른 이름으로 저장 · 휴대폰 공유 창 저장), `copywriter.js`(기본 도우미) + `api/generate-copy.js`(Claude, `ANTHROPIC_API_KEY`) + `copyRules.js`(금지어·글자수·AI 지시문). 템플릿 타이밍을 바꾸면 `video/scripts/make-ad-bgm.py`로 음악도 다시 만든다
 - 다운로드: `src/lib/download.js` (html2canvas + jsPDF, 버튼을 누를 때만 불러옴)
+- GA4: 측정 ID **`G-41B0GXRYBB`** 하나만 씁니다(예전 `G-8HMKZ7SVN2` 금지). `index.html`(→ app·stock·다른 공개 페이지)과 `public/rollout/alfs-home/index.html` · `public/rollout/alfs-diagnosis/index.html` 이 각각 1회만 `gtag('config', …)` 합니다. 이벤트는 `src/lib/ga.js`의 `trackEvent`로 보내고 개인정보(가게 이름·이메일·전화번호·진단 원문·점수)는 파라미터에 넣지 않습니다 — `diag_start`(진단 시작, `source`·`step:1`) · `diag_complete`(결과 생성 시 결과 id당 1회) · `diag_locked_click`(상세 리포트 블러 잠금 CTA) · `diag_consult_click`(상담 열기·상담 시트 채널 클릭, `source`·`channel`). `/diagnosis` 정적 화면은 같은 형태의 인라인 `gaEvent` 함수를 씁니다
 
 ## 규칙
 - 오륜미네랄 문구에 질병 예방·치료, 기능성 효능, 흡수율 비교, 효능 후기 금지 (식품표시광고법). 수상·특허·가문 이력은 제품(오륜미네랄)이 아니라 **제조사 유디아미네랄**의 것이다. 수상·특허가 나오는 모든 자리(배지, 영상, 이력, 상세페이지) 바로 옆에 '제조사 유디아미네랄' 표기를 함께 둔다. '개발사', '~기준' 같은 모호한 표현은 쓰지 않는다

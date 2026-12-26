@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { STEPS, CATEGORIES, questionsOf } from '../diagnosis/questions.js'
 import { diagnose } from '../diagnosis/engine.js'
 import { saveResult, draft } from '../lib/store.js'
+import { trackEvent, trackEventOnce } from '../lib/ga.js'
 
 const isEmpty = (v) => v == null || v === '' || (Array.isArray(v) && v.length === 0)
 const needsAnswer = (q) => q.required || ['single', 'multi', 'scale', 'category'].includes(q.type)
@@ -25,6 +26,15 @@ export default function DiagnosisNew() {
   useEffect(() => { draft.save({ answers, step }) }, [answers, step])
   useEffect(() => { headRef.current?.focus({ preventScroll: true }); window.scrollTo(0, 0) }, [step])
 
+  // GA4 diag_start — /diagnosis 1단계 화면에서 넘어온 경우(step 1 이상)는 그쪽 '진단 시작' 클릭에서 이미 셌으므로
+  // 이 화면이 첫 단계(기본 정보)에서 새로 시작할 때만 한 번 보냅니다.
+  const startSent = useRef(false)
+  useEffect(() => {
+    if (startSent.current) return
+    startSent.current = true
+    if (step === 0) trackEvent('diag_start', { source: 'wizard', step: 1 })
+  }, [step])
+
   const setAnswer = (id, v) => {
     setAnswers((a) => ({ ...a, [id]: v }))
     setMissing((m) => m.filter((x) => x !== id))
@@ -46,6 +56,8 @@ export default function DiagnosisNew() {
     const r = saveResult({ shopName: answers.shopName, category: answers.category, answers, result })
     setSaving(false)
     if (r.error) { setError(r.error); return }
+    // GA4 diag_complete — 진단 결과가 생성되면 결과 id당 한 번만
+    trackEventOnce(`diag_complete_${r.data.id}`, 'diag_complete')
     draft.clear()
     nav(`/diagnosis/result/${r.data.id}`, { replace: true })
   }

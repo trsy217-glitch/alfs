@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import RadarChart from './RadarChart.jsx'
+import { trackEvent } from '../lib/ga.js'
 
 const fmtDate = (iso) => {
   const d = new Date(iso || Date.now())
@@ -598,7 +599,12 @@ export default function Report({ r, createdAt, delta, onConsult }) {
               </span>
               <p className="d2-deep__card-text"><span>무료 상담 시 원본 리포트(PDF·이미지)로</span> <span>전해 드립니다</span></p>
               <p className="d2-deep__card-sub">지금은 흐리게 가려져 있어요. 상담을 신청하면 이 매장의 상세 리포트 원본을 그대로 받아볼 수 있어요.</p>
-              <button type="button" className="d2-deep__cta" onClick={() => onConsult?.()}>무료 상담 신청하기</button>
+              <button type="button" className="d2-deep__cta" onClick={() => {
+                // GA4 — 블러 잠금 영역 CTA 클릭(diag_locked_click) + 상담 신청 클릭(diag_consult_click)
+                trackEvent('diag_locked_click', { source: 'report_deep_lock' })
+                trackEvent('diag_consult_click', { source: 'report_deep_lock' })
+                onConsult?.()
+              }}>무료 상담 신청하기</button>
             </div>
           </div>
           </div>

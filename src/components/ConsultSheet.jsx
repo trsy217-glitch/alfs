@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import ChannelList from './ChannelList.jsx'
 import { ChatIcon, CloseIcon } from './Icons.jsx'
+import { trackEvent } from '../lib/ga.js'
 
 // hideFab: /diagnosis/new·결과 화면처럼 플로팅 버튼을 끄고 버튼으로만 여는 화면
 // diag: 내 매장 진단 전용 다크·골드 시트 (제목·안내 문구, 예전 사이트 /contact 링크 숨김)
@@ -42,7 +43,7 @@ export default function ConsultSheet({ open, onOpen, onClose, hideFab = false, d
           </div>
           <button ref={closeRef} className="icon-btn" onClick={close} aria-label="상담 창 닫기" tabIndex={open ? 0 : -1}><CloseIcon /></button>
         </div>
-        {open && <ChannelList />}
+        {open && <ChannelList onChannelClick={diag ? (c) => trackEvent('diag_consult_click', { source: 'sheet_channel', channel: c.id }) : undefined} />}
         {!diag && <Link to="/contact" className="sheet__more" onClick={onClose}>상담 신청서 남기기 (답변 받을 연락처 등록)</Link>}
       </div>
     </>

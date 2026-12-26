@@ -725,6 +725,12 @@ p{word-break:keep-all}
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* GA4 — head 의 gtag config(G-41B0GXRYBB)는 한 번만 부릅니다. 여기서는 이벤트만 보내고,
+     gtag 가 로드되지 않았어도 에러가 나지 않게 감쌉니다. 개인정보는 파라미터로 보내지 않습니다. */
+  function gaEvent(name, params){
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch(e){}
+  }
+
   /* ═════════════ 3D 틸트 엔진 (데스크톱 포인터 전용) ═════════════ */
   var tiltItems = [];
   var tiltRaf = null;
@@ -1455,7 +1461,10 @@ p{word-break:keep-all}
   });
 
   $$('[data-start]').forEach(function(btn){
-    btn.addEventListener('click', function(){ setView('step1'); });
+    btn.addEventListener('click', function(){
+      gaEvent('diag_start', { source: btn.closest('.cta-band') ? 'diagnosis_cta_band' : 'diagnosis_hero', step: 1 });
+      setView('step1');
+    });
   });
 
   headCta.addEventListener('click', function(){
@@ -1528,6 +1537,7 @@ p{word-break:keep-all}
       var val = btn.getAttribute('data-pick');
       selectIndustry(val);
       setView('step1');
+      gaEvent('diag_start', { source: 'diagnosis_type_tile', step: 1 });
     });
   });
 
