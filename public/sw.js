@@ -3,7 +3,7 @@
      → 늘 네트워크에서 최신 배포를 그대로 받아옵니다(구버전 페이지 고착 없음).
    - 캐시하는 것은 앱 아이콘·매니페스트 같은 정적 파일 몇 개뿐입니다.
    - 재고관리 앱(/stock)은 자체 서비스 워커(/stock-sw.js, 범위 /stock)를 씁니다. */
-const CACHE = 'alfs-shell-v1'
+const CACHE = 'alfs-shell-v2'
 const SHELL = [
   '/manifest.webmanifest',
   '/icons/icon-192.png',
