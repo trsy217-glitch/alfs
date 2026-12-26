@@ -13,15 +13,32 @@
   gtag('config', 'G-41B0GXRYBB');
 </script>
 
-<meta name="theme-color" content="#0C0C0E">
+<meta name="theme-color" content="#1b120b">
 <title>알프스 ALFS — 당신의 브랜드, 지금 화면 밖에 있습니다</title>
-<meta name="description" content="3D 가상 상권과 플래그십 쇼룸, 브랜드 웹사이트, AI 콘텐츠 운영. 알프스(AL.F.S) 비즈니스 솔루션.">
+<meta name="description" content="오륜미네랄 유통 · 파트너샵 입점 · 무료 가게 진단 · 전용 3D 쇼룸. 팔리는 구조를 만드는 알프스 ALFS.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://alfs.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="알프스 ALFS">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="알프스 ALFS — 당신의 브랜드, 지금 화면 밖에 있습니다">
-<meta property="og:description" content="3D 가상 상권과 플래그십 쇼룸, 브랜드 웹사이트, AI 콘텐츠 운영. 알프스(AL.F.S) 비즈니스 솔루션.">
+<meta property="og:description" content="오륜미네랄 유통 · 파트너샵 입점 · 무료 가게 진단 · 전용 3D 쇼룸. 팔리는 구조를 만드는 알프스 ALFS.">
 <meta property="og:url" content="https://alfs.kr/">
-<meta property="og:image" content="https://alfs.kr/og-image.jpg">
+<meta property="og:image" content="https://alfs.kr/og-image.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="알프스 ALFS — 팔리는 구조를 만드는 알프스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="알프스 ALFS — 당신의 브랜드, 지금 화면 밖에 있습니다">
+<meta name="twitter:description" content="오륜미네랄 유통 · 파트너샵 입점 · 무료 가게 진단 · 전용 3D 쇼룸. 팔리는 구조를 만드는 알프스 ALFS.">
+<meta name="twitter:image" content="https://alfs.kr/og-image.jpg?v=2">
+<meta name="twitter:image:alt" content="알프스 ALFS — 팔리는 구조를 만드는 알프스">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ALFS">
 <script>
 /* ── 광장 시즌 테마 스위치 ────────────────────────────────────────────────
    HERO_THEME 한 줄만 바꾸면 히어로·알프스거리 씬의 광장 컷이 즉시 바뀝니다.
@@ -996,5 +1013,13 @@ section[id],div[id]{scroll-margin-top:76px}
 })();
 </script>
 
+<script>
+  // 홈 화면 앱(PWA) 서비스워커 — 화면(HTML)은 캐시하지 않고 아이콘·매니페스트만 가볍게 캐시합니다.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

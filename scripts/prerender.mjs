@@ -23,12 +23,12 @@ fs.writeFileSync(path.join(dist, 'app.html'), appHtml)
 // 홈 화면 설치가 확실히 되도록 매니페스트 링크를 HTML 에 직접 넣어 둡니다.
 const stockHtml = template
   .replace(/<title>[^<]*<\/title>/, '<title>알프스 재고관리</title>')
-  .replace('<meta name="theme-color" content="#1F4D34" />', [
-    '<meta name="theme-color" content="#2f5d4a" />',
-    '    <link rel="manifest" href="/stock-manifest.json" />',
-    '    <link rel="apple-touch-icon" href="/stock-icon-192.png" />',
-    '    <meta name="robots" content="noindex, nofollow" />',
-  ].join('\n    '))
+  // 공개 사이트용 테마색·매니페스트·아이콘을 재고관리 앱 전용 값으로 바꿔 끼웁니다.
+  .replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, '<meta name="theme-color" content="#2f5d4a" />')
+  .replace(/<link rel="manifest" href="[^"]*"\s*\/?>/, '<link rel="manifest" href="/stock-manifest.json" />')
+  .replace(/<link rel="apple-touch-icon" href="[^"]*"\s*\/?>/, '<link rel="apple-touch-icon" href="/stock-icon-192.png" />')
+  .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*"\s*\/?>/, '<meta name="apple-mobile-web-app-title" content="알프스 재고" />')
+  .replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n  </head>')
 fs.writeFileSync(path.join(dist, 'stock.html'), stockHtml)
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

@@ -4,22 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>알프스 ALFS | 오륜미네랄 유통 · 소상공인 AI 마케팅</title>
-    <meta name="description" content="알프스(ALFS, Alpha Food Store)는 오륜미네랄 유통과 샵인샵 파트너샵 공급, 소상공인 SNS·AI 마케팅을 함께 하는 웰니스 유통 회사입니다." />
+    <meta name="description" content="오륜미네랄 유통 · 파트너샵 입점 · 무료 가게 진단 · 전용 3D 쇼룸. 팔리는 구조를 만드는 알프스 ALFS." />
     <meta property="og:title" content="알프스 ALFS — 팔리는 구조를 만드는 웰니스 유통" />
-    <meta property="og:description" content="오륜미네랄 유통 · 파트너샵 입점 · AI 에이전트 마케팅. 첫 제품은 오륜미네랄입니다." />
+    <meta property="og:description" content="오륜미네랄 유통 · 파트너샵 입점 · 무료 가게 진단 · 전용 3D 쇼룸. 팔리는 구조를 만드는 알프스 ALFS." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="알프스 ALFS" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:url" content="__SITE_URL__/" />
-    <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image" content="__SITE_URL__/og-image.jpg?v=2" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ALFS 금빛 로고" />
+    <meta property="og:image:alt" content="알프스 ALFS — 팔리는 구조를 만드는 알프스" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="알프스 ALFS | 오륜미네랄 유통 · 내 매장 진단" />
-    <meta name="twitter:description" content="오륜미네랄·1.3fit 유통, 파트너샵 입점 상담, 내 매장 진단. 확정 판매가와 배송비를 확인하세요." />
-    <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
-    <meta name="theme-color" content="#1F4D34" />
+    <meta name="twitter:description" content="오륜미네랄 유통 · 파트너샵 입점 · 무료 가게 진단 · 전용 3D 쇼룸. 팔리는 구조를 만드는 알프스 ALFS." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.jpg?v=2" />
+    <meta name="twitter:image:alt" content="알프스 ALFS — 팔리는 구조를 만드는 알프스" />
+    <meta name="theme-color" content="#1b120b" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ALFS" />
     <meta name="google-site-verification" content="XTUWq5K14kUFkYTMcawYssdb9vFO8OXsG1k-ybWEKaw" />
     <meta name="naver-site-verification" content="15d26a242ecba31c21ad8d27136ba4d7de5e399a" />
     <!-- Google Analytics (GA4) -->
@@ -31,7 +37,7 @@
       gtag('config', 'G-8HMKZ7SVN2');
     </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -41,5 +47,13 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // 홈 화면 앱(PWA) 서비스워커 — 재고관리 앱(/stock)은 자체 워커(/stock-sw.js)를 씁니다.
+      if ('serviceWorker' in navigator && location.pathname.indexOf('/stock') !== 0) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>
