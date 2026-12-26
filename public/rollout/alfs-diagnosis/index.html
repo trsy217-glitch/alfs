@@ -494,7 +494,7 @@ p{word-break:keep-all}
           <div class="hero-fact" role="listitem"><div class="depth-in"><b aria-label="6단계"><span class="count" data-to="6" data-dur="1000">6</span><em>단계</em></b><span>5분 설문</span></div></div>
           <div class="hero-fact" role="listitem"><div class="depth-in"><b aria-label="7가지"><span class="count" data-to="7" data-dur="950">7</span><em>가지</em></b><span>진단표 항목</span></div></div>
         </div>
-        <p class="hero-meta">결과 확인 시에만 이메일·가게 이름을 저장하고, 사람 이름·전화번호는 받지 않습니다</p>
+        <p class="hero-meta">결과는 이메일 입력 없이 바로 보여 드리고, 이메일 저장은 선택이에요. 사람 이름·전화번호는 받지 않습니다</p>
       </div>
     </section>
 
@@ -603,7 +603,7 @@ p{word-break:keep-all}
           <li data-tilt data-tilt-max="6"><span class="tilt-sheen" aria-hidden="true"></span><span class="tilt-rim" aria-hidden="true"></span><div class="item-in"><h3>강점과 없는 것</h3><p>이미 잘하고 있는 것, 아예 없는 것, 부족해서 보완할 것을 나눠 보여 드립니다.</p></div></li>
           <li data-tilt data-tilt-max="6"><span class="tilt-sheen" aria-hidden="true"></span><span class="tilt-rim" aria-hidden="true"></span><div class="item-in"><h3>이번 주부터 할 일</h3><p>이번 주·한 달 안·석 달 계획으로 우선순위를 정리합니다.</p></div></li>
           <li data-tilt data-tilt-max="6"><span class="tilt-sheen" aria-hidden="true"></span><span class="tilt-rim" aria-hidden="true"></span><div class="item-in"><h3>상품군 분석</h3><p>입문 상품, 재구매, 원가 구조, 경쟁을 따로 짚고 상품 단계를 제안합니다.</p></div></li>
-          <li data-tilt data-tilt-max="6"><span class="tilt-sheen" aria-hidden="true"></span><span class="tilt-rim" aria-hidden="true"></span><div class="item-in"><h3>업종별 상품 아이디어</h3><p>우리 업종에 미네랄 같은 새 상품을 더한다면 어떤 방식이 맞는지 참고 의견을 드립니다.</p></div></li>
+          <li data-tilt data-tilt-max="6"><span class="tilt-sheen" aria-hidden="true"></span><span class="tilt-rim" aria-hidden="true"></span><div class="item-in"><h3>업종별 상품 아이디어</h3><p>우리 업종에 맞는 새 상품·메뉴를 더한다면 어떤 방식이 맞는지 참고 의견을 드립니다.</p></div></li>
           <li data-tilt data-tilt-max="6"><span class="tilt-sheen" aria-hidden="true"></span><span class="tilt-rim" aria-hidden="true"></span><div class="item-in"><h3>지난 진단과 비교</h3><p>같은 이메일로 다시 진단하면 이 브라우저에서 지난 결과와 점수 변화를 함께 볼 수 있습니다.</p></div></li>
         </ul>
       </div>
@@ -692,7 +692,7 @@ p{word-break:keep-all}
           </fieldset>
 
           <div class="form-foot">
-            <p class="draft-note"><span class="dot" aria-hidden="true"></span>답변은 작성 중 이 브라우저에 임시 저장되며, 최종 결과 확인 시 이메일 주소·가게 이름·진단 결과만 알프스에 저장됩니다. 사람 이름·전화번호는 받지 않습니다.</p>
+            <p class="draft-note"><span class="dot" aria-hidden="true"></span>답변은 작성 중 이 브라우저에 임시 저장되고, 진단 결과는 이메일 입력 없이 바로 볼 수 있습니다. 결과를 이메일로 저장하면 이메일 주소·가게 이름·진단 결과만 알프스에 저장됩니다. 사람 이름·전화번호는 받지 않습니다.</p>
             <div class="form-actions">
               <button class="btn btn-ghost" id="btnPrev" type="button">이전</button>
               <button class="btn btn-primary" id="btnNext" type="submit">다음</button>
@@ -1393,17 +1393,17 @@ p{word-break:keep-all}
 
   /* ═════════════ 업종별 미리보기 데이터 ═════════════ */
   var INDUSTRY_INFO = {
-    '카페·디저트': { q1: '테이크아웃과 매장 이용, 비중은 어느 쪽인가요?', q2: '대표 디저트는 다시 찾는 손님이 있나요?', idea: '스파클링 미네랄 에이드 · 원두 정기구독' },
+    '카페·디저트': { q1: '테이크아웃과 매장 이용, 비중은 어느 쪽인가요?', q2: '대표 디저트는 다시 찾는 손님이 있나요?', idea: '시그니처 메뉴 · 재방문 쿠폰' },
     '건강식품·웰니스샵': { q1: '체험 후 구매로 이어지는 비율은 어느 정도인가요?', q2: '정기 구독이나 재구매 상품이 있나요?', idea: '체험 키트 + 4주 정기구독' },
-    '피부·에스테틱·네일': { q1: '시술 후 재예약으로 이어지는 비율은 어느 정도인가요?', q2: '홈케어 제품을 함께 판매하고 있나요?', idea: '시술 후 홈케어 미네랄 세럼' },
-    '헬스·필라테스·요가': { q1: '3개월 이상 유지되는 회원은 몇 %인가요?', q2: '체험 수업 후 등록으로 이어지나요?', idea: '운동 후 전해질 미네랄 스틱' },
-    '식당·건강식': { q1: '점심과 저녁 매출 비중은 어떻게 되나요?', q2: '포장·배달 비중은 어느 정도인가요?', idea: '식사와 함께 파는 미네랄 워터' },
-    '미용실·헤어': { q1: '손님이 다시 오는 주기는 어느 정도인가요?', q2: '홈케어 제품을 함께 판매하고 있나요?', idea: '두피·모발 미네랄 홈케어 키트' },
+    '피부·에스테틱·네일': { q1: '시술 후 재예약으로 이어지는 비율은 어느 정도인가요?', q2: '홈케어 제품을 함께 판매하고 있나요?', idea: '시술 후 홈케어 상품' },
+    '헬스·필라테스·요가': { q1: '3개월 이상 유지되는 회원은 몇 %인가요?', q2: '체험 수업 후 등록으로 이어지나요?', idea: '운동 후 카운터 음료' },
+    '식당·건강식': { q1: '점심과 저녁 매출 비중은 어떻게 되나요?', q2: '포장·배달 비중은 어느 정도인가요?', idea: '포장 전용 세트 · 재방문 쿠폰' },
+    '미용실·헤어': { q1: '손님이 다시 오는 주기는 어느 정도인가요?', q2: '홈케어 제품을 함께 판매하고 있나요?', idea: '홈케어 제품 · 예약 리마인드' },
     '마사지·스파·찜질': { q1: '정기권·회원 이용 비율은 어느 정도인가요?', q2: '음료·부가 상품 판매가 있나요?', idea: '찜질 후 회복 미네랄 워터' },
     '약국·건강원·한방': { q1: '상담 후 구매로 이어지는 비율은 어느 정도인가요?', q2: '단골 재구매 주기는 어느 정도인가요?', idea: '상담 연계 미네랄·비타민 세트' },
-    '반찬·식품 소매·로컬마트': { q1: '단골 재구매 주기는 어느 정도인가요?', q2: '배달·픽업 비중은 어느 정도인가요?', idea: '반찬과 묶는 미네랄 워터 묶음' },
+    '반찬·식품 소매·로컬마트': { q1: '단골 재구매 주기는 어느 정도인가요?', q2: '배달·픽업 비중은 어느 정도인가요?', idea: '프리미엄 코너 · 시식 행사' },
     '온라인 셀러·1인 브랜드': { q1: '재구매율은 어느 정도인가요?', q2: '라이브·공구 판매 비중은 어느 정도인가요?', idea: '1인 브랜드 스타터 번들' },
-    '클래스·공방·커뮤니티 공간': { q1: '재수강으로 이어지는 비율은 어느 정도인가요?', q2: '굿즈·음료 판매가 있나요?', idea: '클래스 체험 + 미네랄 시음 연계' }
+    '클래스·공방·커뮤니티 공간': { q1: '재수강으로 이어지는 비율은 어느 정도인가요?', q2: '굿즈·음료 판매가 있나요?', idea: '4주 시리즈 클래스 · 연계 상품' }
   };
 
   /* ═════════════ 뷰 전환 / 폼 ═════════════ */

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { emailOk, emailSession } from '../lib/store.js'
 
-// 로그인 = 진단할 때 적은 이메일 주소를 입력하는 것. 결과를 열 때도 같은 이메일을 씁니다.
+// 로그인 = 이메일 주소로 내 진단 기록을 이어 보기. 결과는 이메일 없이도 바로 볼 수 있고, 이메일은 저장·재조회에 씁니다.
 export default function Login() {
   const nav = useNavigate()
   const { state } = useLocation()
@@ -25,7 +25,7 @@ export default function Login() {
           <h1 className="auth-title">이메일 주소 하나로 진단 결과를 보고, 지난 기록도 이어서 봅니다</h1>
           <ul className="auth-points">
             <li>가입 없이 이메일 주소만 입력하면 됩니다.</li>
-            <li>진단은 무료이고, 결과는 이메일을 입력해야 열립니다.</li>
+            <li>진단은 무료이고, 결과는 이메일 입력 없이 바로 볼 수 있어요.</li>
             <li>사람 이름·전화번호는 받지 않고, 이메일 주소·가게 이름·진단 결과만 저장합니다.</li>
             <li>같은 이메일로 다시 진단하면 지난 결과와 점수 변화를 비교할 수 있습니다.</li>
           </ul>

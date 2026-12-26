@@ -1,4 +1,4 @@
-// 진단 결과 저장소 — 결과는 이 브라우저(기기)에 저장하고, 이메일을 입력한 뒤에만 열립니다.
+// 진단 결과 저장소 — 결과는 이 브라우저(기기)에 저장하고, 이메일을 적으면 그 이메일로도 저장·재조회합니다.
 // 회사 쪽(알프스)에는 이메일 주소·가게 이름과 진단 결과 목록만 구글 시트로 보냅니다 (사람 이름·전화번호 등은 받지 않습니다).
 // 로그인 계정·서버 저장소 없이 동작하도록 Firebase 를 쓰지 않습니다.
 import { useSyncExternalStore } from 'react'
@@ -43,7 +43,7 @@ export function useDiagEmail() {
 
 const newId = () => `d${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 
-// 진단을 마치면 결과를 이 기기에 저장합니다. 아직 이메일을 받기 전이므로 잠긴 상태(email: '')입니다.
+// 진단을 마치면 결과를 이 기기에 저장합니다. 결과는 이메일 입력 없이 바로 보이고, 이메일은 선택 저장용입니다(email: '').
 export function saveResult({ shopName, category, answers, result }) {
   const id = newId()
   const row = {
@@ -78,7 +78,8 @@ export function getResult(id) {
   return row ? { data: row } : { error: 'notfound' }
 }
 
-// 이메일을 입력하면 결과를 열고, 이메일 + 진단 결과 목록을 알프스 시트로 보냅니다.
+// 결과 화면 하단의 '결과를 이메일로 저장하기'(선택) — 이메일을 결과에 연결하고, 이메일 + 진단 결과 목록을 알프스 시트로 보냅니다.
+// 상담·광고 연락 동의와는 별개이며, 이 함수는 결과 저장·재조회 용도로만 이메일을 기록합니다.
 export async function unlockResult(id, email) {
   const found = ls.get(ROW_KEY(id))
   if (!found) return { error: 'notfound' }

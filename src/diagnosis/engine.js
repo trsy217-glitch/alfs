@@ -1,5 +1,5 @@
 // 우리가게 진단 — 답변을 점수·강점·없는 것·보완점·실행 계획으로 바꾸는 분석 엔진
-import { AREAS, STEPS, CATEGORIES, VALUE_FACTORS, categoryById, questionsOf } from './questions.js'
+import { AREAS, STEPS, CATEGORIES, VALUE_FACTORS, categoryById, questionsOf, isWellnessCategory } from './questions.js'
 
 export const ENGINE_VERSION = 2 // 2: 구조 점수 추가, 문항 24개로 축소
 
@@ -74,6 +74,8 @@ export function diagnose(answers) {
   const cat = categoryById(category)
   const idx = questionIndex(category)
   const isOffline = answers.size !== 'none'
+  // 미네랄 샵인샵 적합도·파트너샵 안내는 건강·웰니스 관련 업종에서만 보여 줍니다.
+  const isWellness = isWellnessCategory(category)
 
   const bucket = Object.fromEntries(AREAS.map((a) => [a.id, []]))
   const flags = []
@@ -196,23 +198,28 @@ export function diagnose(answers) {
     ],
   }
 
-  // 8) 미네랄 샵인샵 적합도 (참고용)
-  let fit = MINERAL_BASE[category] ?? 70
-  const reasons = []
-  if (answers.k_space === 'yes') { fit += 10; reasons.push('진열·체험 공간 여유가 있습니다.') }
-  if (answers.k_space === 'no') { fit -= 15; reasons.push('진열 공간이 부족해 카운터 소형 진열부터 맞습니다.') }
-  if (answers.k_new === 'yes') { fit += 5; reasons.push('새 상품 도입에 적극적입니다.') }
-  if (answers.k_new === 'no') { fit -= 20; reasons.push('당분간 새 상품 도입 계획이 없습니다.') }
-  if (Number(answers.v_rebuy) <= 2) reasons.push('매일 마시는 소모품이라 재구매 상품을 더하는 효과가 큽니다.')
-  fit = clamp(fit)
-  const mineral = { score: fit, level: fit >= 80 ? '높음' : fit >= 60 ? '보통' : '낮음', reasons, idea: cat?.idea || '' }
+  // 8) 미네랄 샵인샵 적합도 (참고용) — 건강·웰니스 관련 업종에서만
+  let mineral = null
+  if (isWellness) {
+    let fit = MINERAL_BASE[category] ?? 70
+    const reasons = []
+    if (answers.k_space === 'yes') { fit += 10; reasons.push('진열·체험 공간 여유가 있습니다.') }
+    if (answers.k_space === 'no') { fit -= 15; reasons.push('진열 공간이 부족해 카운터 소형 진열부터 맞습니다.') }
+    if (answers.k_new === 'yes') { fit += 5; reasons.push('새 상품 도입에 적극적입니다.') }
+    if (answers.k_new === 'no') { fit -= 20; reasons.push('당분간 새 상품 도입 계획이 없습니다.') }
+    if (Number(answers.v_rebuy) <= 2) reasons.push('매일 마시는 소모품이라 재구매 상품을 더하는 효과가 큽니다.')
+    fit = clamp(fit)
+    mineral = { score: fit, level: fit >= 80 ? '높음' : fit >= 60 ? '보통' : '낮음', reasons, idea: cat?.idea || '' }
+  }
 
-  // 9) 알프스가 도울 수 있는 것 (약한 영역 기준)
+  // 9) 알프스가 도울 수 있는 것 (약한 영역 기준) — 파트너샵 입점 안내는 건강·웰니스 관련 업종에서만
   const help = []
   if (score('online') < 60 || score('capacity') < 60) help.push({ to: '/ai-marketing', title: 'SNS·리뷰 운영 자동화', text: '게시물·블로그 초안과 리뷰 답글을 미리 준비하고 사장님은 확인만 합니다.' })
   if (score('customer') < 60) help.push({ to: '/ai-marketing', title: '고객 DB와 재방문 알림 세팅', text: '카카오톡 채널 친구 모으기부터 재구매 시점 안내까지 자동으로 이어 드립니다.' })
-  if (score('product') < 60 || score('offline') < 60) help.push({ to: '/partner', title: '파트너샵 입점으로 체험·정기 상품 추가', text: '체험 키트, 진열 가이드, 판매 교육을 함께 받는 샵인샵 입점을 검토해 보세요.' })
-  if (!help.length) help.push({ to: '/partner', title: '다음 성장 상품 더하기', text: '기반이 탄탄한 가게일수록 새 상품이 빠르게 자리 잡습니다. 파트너샵 입점을 검토해 보세요.' })
+  if (isWellness) {
+    if (score('product') < 60 || score('offline') < 60) help.push({ to: '/partner', title: '파트너샵 입점으로 체험·정기 상품 추가', text: '체험 키트, 진열 가이드, 판매 교육을 함께 받는 샵인샵 입점을 검토해 보세요.' })
+    if (!help.length) help.push({ to: '/partner', title: '다음 성장 상품 더하기', text: '기반이 탄탄한 가게일수록 새 상품이 빠르게 자리 잡습니다. 파트너샵 입점을 검토해 보세요.' })
+  }
 
   return {
     version: ENGINE_VERSION,

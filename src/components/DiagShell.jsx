@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
-// /diagnosis/new(2~6단계 설문) · /diagnosis/result/:id(이메일 게이트 + 결과 리포트) 전용 껍데기.
+// /diagnosis/new(2~6단계 설문) · /diagnosis/result/:id(전체 결과 리포트) · /my 전용 껍데기.
 // /diagnosis 소개 페이지(public/rollout/alfs-diagnosis)와 같은 다크·골드 헤더/푸터만 씁니다.
 // 예전 알프스 사이트의 헤더·푸터·플로팅 상담/주문 시트는 App.jsx 에서 이 주소들에 한해 끕니다.
 export default function DiagShell({ children }) {

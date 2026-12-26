@@ -52,7 +52,7 @@ export default function DiagnosisNew() {
     if (!last) { setStep((s) => s + 1); return }
     setSaving(true); setError('')
     const result = diagnose(answers)
-    // 결과는 이 기기에 먼저 저장하고, 이메일을 입력하면 화면이 열립니다.
+    // 결과는 이 기기에 저장하고 곧바로 결과 화면으로 이동합니다(이메일 입력 없이 전체 결과 공개).
     const r = saveResult({ shopName: answers.shopName, category: answers.category, answers, result })
     setSaving(false)
     if (r.error) { setError(r.error); return }

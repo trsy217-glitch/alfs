@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import RadarChart from './RadarChart.jsx'
-import { trackEvent } from '../lib/ga.js'
+import { isWellnessCategory } from '../diagnosis/questions.js'
 
 const fmtDate = (iso) => {
   const d = new Date(iso || Date.now())
@@ -176,8 +176,9 @@ function shortFix(fix) {
 
 // 진단 결과 리포트 본문 — D-2안(대형 약점 카드 · 7각 레이더 중심형).
 // PDF·이미지로 내려받을 때 이 영역을 그대로 찍습니다.
-export default function Report({ r, createdAt, delta, onConsult }) {
-  const [detailOpen, setDetailOpen] = useState(false)
+export default function Report({ r, createdAt, delta }) {
+  // 상세 리포트까지 블러 잠금 없이 바로 보여 줍니다(접어 두고 싶을 때만 닫을 수 있음).
+  const [detailOpen, setDetailOpen] = useState(true)
   const [moreOpen, setMoreOpen] = useState(false)
 
   // 인쇄(Ctrl+P) 때는 접어 둔 상세(자세히 보기 · 강점 전체)도 자동으로 펼칩니다.
@@ -189,6 +190,8 @@ export default function Report({ r, createdAt, delta, onConsult }) {
 
   if (!r) return null
   const p = r.profile || {}
+  // 미네랄 샵인샵 적합도·일반식품 고지는 건강·웰니스 관련 업종에서만 보여 줍니다.
+  const showMineral = !!r.mineral && isWellnessCategory(p.category)
   const areas = (r.areas || []).filter((a) => a && typeof a.score === 'number')
   const strengths = r.strengths || []
   const missing = r.missing || []
@@ -482,19 +485,12 @@ export default function Report({ r, createdAt, delta, onConsult }) {
           )}
         </section>
 
-        {/* 상세 리포트는 고객 화면에서 잠금(블러) — 실제 본문을 흐리게 깔고 그 위에 상담 안내 카드를 띄웁니다.
-            PDF·이미지 저장과 인쇄에는 원본 대신 잠금 안내만 담깁니다(download.js onclone · @media print). */}
-        <section className="d2-deep d2-deep--locked" data-deep-locked aria-label="상세 리포트 — 무료 상담 시 원본 제공">
+        {/* 상세 리포트는 블러 잠금 없이 전부 공개합니다. */}
+        <section className="d2-deep" aria-label="상세 리포트">
           <div className="d2-deep__head">
             <span className="d2-deep__title">상세 리포트</span>
-            <span className="d2-deep__desc">시장 상황 · 매출 추이 · 상품군 분석 · 미네랄 샵인샵 적합도 · 구조 점수 계산식</span>
-            <span className="d2-deep__lock" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M4.7 7V5.4a3.3 3.3 0 0 1 6.6 0V7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" strokeWidth="1.7" /><circle cx="8" cy="10.5" r="1.05" fill="currentColor" /></svg>
-            </span>
+            <span className="d2-deep__desc">시장 상황 · 매출 추이 · 상품군 분석{showMineral ? ' · 미네랄 샵인샵 적합도' : ''} · 구조 점수 계산식</span>
           </div>
-          <p className="d2-deep__printnote">상세 리포트는 무료 상담 시 원본으로 제공됩니다.</p>
-          <div className="d2-deep__locked">
-          <div className="d2-deep__blur" aria-hidden="true">
           <div className="d2-deep__body">
             {r.summary && <p className="d2-deep__summary">{r.summary}</p>}
 
@@ -566,7 +562,7 @@ export default function Report({ r, createdAt, delta, onConsult }) {
               </section>
             )}
 
-            {r.mineral && (
+            {showMineral && (
               <section className="report__block report__mineral" data-break>
                 <div>
                   <h3>새 상품을 더한다면: 미네랄 샵인샵 적합도 <span className={`fit fit--${r.mineral.level === '높음' ? 'a' : r.mineral.level === '보통' ? 'b' : 'c'}`}>{r.mineral.level}</span></h3>
@@ -574,6 +570,15 @@ export default function Report({ r, createdAt, delta, onConsult }) {
                   {(r.mineral.reasons || []).length > 0 && <ul className="kv">{r.mineral.reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
                   <p className="muted report__note">오륜미네랄은 일반식품(기타가공품)입니다. 매장에서 소개할 때 질병 예방·치료 같은 효능 표현은 쓸 수 없습니다.</p>
                 </div>
+              </section>
+            )}
+
+            {showMineral && (r.help || []).length > 0 && (
+              <section className="report__block" data-break>
+                <h3>알프스가 도울 수 있는 것</h3>
+                <ul className="help-list">
+                  {r.help.map((h) => <li key={h.title}><b>{h.title}</b><span>{h.text}</span></li>)}
+                </ul>
               </section>
             )}
 
@@ -590,23 +595,6 @@ export default function Report({ r, createdAt, delta, onConsult }) {
             <footer className="report__foot" data-break>
               이 진단은 사장님 응답을 바탕으로 한 자가진단이며 참고용입니다. 매출이나 성과를 보장하지 않습니다. · ALFS 알프스
             </footer>
-          </div>
-          </div>
-          <div className="d2-deep__guard">
-            <div className="d2-deep__card">
-              <span className="d2-deep__card-lock" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M4.7 7V5.4a3.3 3.3 0 0 1 6.6 0V7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" strokeWidth="1.7" /><circle cx="8" cy="10.5" r="1.05" fill="currentColor" /></svg>
-              </span>
-              <p className="d2-deep__card-text"><span>무료 상담 시 원본 리포트(PDF·이미지)로</span> <span>전해 드립니다</span></p>
-              <p className="d2-deep__card-sub">지금은 흐리게 가려져 있어요. 상담을 신청하면 이 매장의 상세 리포트 원본을 그대로 받아볼 수 있어요.</p>
-              <button type="button" className="d2-deep__cta" onClick={() => {
-                // GA4 — 블러 잠금 영역 CTA 클릭(diag_locked_click) + 상담 신청 클릭(diag_consult_click)
-                trackEvent('diag_locked_click', { source: 'report_deep_lock' })
-                trackEvent('diag_consult_click', { source: 'report_deep_lock' })
-                onConsult?.()
-              }}>무료 상담 신청하기</button>
-            </div>
-          </div>
           </div>
         </section>
         </div>
