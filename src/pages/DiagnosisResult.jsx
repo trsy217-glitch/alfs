@@ -178,7 +178,7 @@ export default function DiagnosisResult() {
         {note && <p className="ok" role="status">{note}</p>}
 
         <div ref={ref} className="report-wrap d2-wrap">
-          <Report r={row.result} createdAt={row.created_at} delta={delta} />
+          <Report r={row.result} createdAt={row.created_at} delta={delta} onConsult={consult.open} />
         </div>
 
         <div className="result-next">

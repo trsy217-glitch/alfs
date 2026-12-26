@@ -18,8 +18,22 @@ async function capture(el) {
       onclone: (doc) => {
         const c = doc.querySelector('[data-capture]')
         if (!c) return
-        // 접어 둔 상세(상세 진단 토글 · 강점 전체 보기 · 상세 리포트)도 PDF·이미지에 모두 담기도록 펼칩니다.
+        // 접어 둔 상세(상세 진단 토글 · 강점 전체 보기)도 PDF·이미지에 모두 담기도록 펼칩니다.
         c.querySelectorAll('details').forEach((d) => { d.open = true })
+        // 잠긴 '상세 리포트'는 원본을 찍지 않고 잠금 안내만 남깁니다.
+        // (html2canvas 는 CSS filter 블러를 지원하지 않으므로, 복제본에서 내용 자체를 안내로 바꿉니다.)
+        c.querySelectorAll('[data-deep-locked]').forEach((sec) => {
+          sec.innerHTML = ''
+          sec.classList.add('is-capture-locked')
+          const title = doc.createElement('div')
+          title.className = 'd2-deep__capbox-title'
+          title.textContent = '상세 리포트'
+          const text = doc.createElement('div')
+          text.className = 'd2-deep__capbox-text'
+          text.textContent = '상세 리포트는 무료 상담 시 원본 리포트(PDF·이미지)로 전해 드립니다.'
+          sec.appendChild(title)
+          sec.appendChild(text)
+        })
         const box = c.getBoundingClientRect()
         marks = [...c.querySelectorAll('[data-break]')].map((b) => (b.getBoundingClientRect().top - box.top) / box.height)
       },

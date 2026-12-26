@@ -175,14 +175,13 @@ function shortFix(fix) {
 
 // 진단 결과 리포트 본문 — D-2안(대형 약점 카드 · 7각 레이더 중심형).
 // PDF·이미지로 내려받을 때 이 영역을 그대로 찍습니다.
-export default function Report({ r, createdAt, delta }) {
+export default function Report({ r, createdAt, delta, onConsult }) {
   const [detailOpen, setDetailOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
-  const [deepOpen, setDeepOpen] = useState(false)
 
-  // 인쇄(Ctrl+P) 때는 접어 둔 상세 리포트도 자동으로 펼칩니다.
+  // 인쇄(Ctrl+P) 때는 접어 둔 상세(자세히 보기 · 강점 전체)도 자동으로 펼칩니다.
   useEffect(() => {
-    const openAll = () => { setDetailOpen(true); setMoreOpen(true); setDeepOpen(true) }
+    const openAll = () => { setDetailOpen(true); setMoreOpen(true) }
     window.addEventListener('beforeprint', openAll)
     return () => window.removeEventListener('beforeprint', openAll)
   }, [])
@@ -482,12 +481,19 @@ export default function Report({ r, createdAt, delta }) {
           )}
         </section>
 
-        <details className="d2-deep" open={deepOpen} onToggle={(e) => setDeepOpen(e.currentTarget.open)}>
-          <summary>
+        {/* 상세 리포트는 고객 화면에서 잠금(블러) — 실제 본문을 흐리게 깔고 그 위에 상담 안내 카드를 띄웁니다.
+            PDF·이미지 저장과 인쇄에는 원본 대신 잠금 안내만 담깁니다(download.js onclone · @media print). */}
+        <section className="d2-deep d2-deep--locked" data-deep-locked aria-label="상세 리포트 — 무료 상담 시 원본 제공">
+          <div className="d2-deep__head">
             <span className="d2-deep__title">상세 리포트</span>
             <span className="d2-deep__desc">시장 상황 · 매출 추이 · 상품군 분석 · 미네랄 샵인샵 적합도 · 구조 점수 계산식</span>
-            <svg className="d2-deep__chev" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.2 5 7 9.8 11.8 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </summary>
+            <span className="d2-deep__lock" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M4.7 7V5.4a3.3 3.3 0 0 1 6.6 0V7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" strokeWidth="1.7" /><circle cx="8" cy="10.5" r="1.05" fill="currentColor" /></svg>
+            </span>
+          </div>
+          <p className="d2-deep__printnote">상세 리포트는 무료 상담 시 원본으로 제공됩니다.</p>
+          <div className="d2-deep__locked">
+          <div className="d2-deep__blur" aria-hidden="true">
           <div className="d2-deep__body">
             {r.summary && <p className="d2-deep__summary">{r.summary}</p>}
 
@@ -584,7 +590,19 @@ export default function Report({ r, createdAt, delta }) {
               이 진단은 사장님 응답을 바탕으로 한 자가진단이며 참고용입니다. 매출이나 성과를 보장하지 않습니다. · ALFS 알프스
             </footer>
           </div>
-        </details>
+          </div>
+          <div className="d2-deep__guard">
+            <div className="d2-deep__card">
+              <span className="d2-deep__card-lock" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M4.7 7V5.4a3.3 3.3 0 0 1 6.6 0V7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" strokeWidth="1.7" /><circle cx="8" cy="10.5" r="1.05" fill="currentColor" /></svg>
+              </span>
+              <p className="d2-deep__card-text"><span>무료 상담 시 원본 리포트(PDF·이미지)로</span> <span>전해 드립니다</span></p>
+              <p className="d2-deep__card-sub">지금은 흐리게 가려져 있어요. 상담을 신청하면 이 매장의 상세 리포트 원본을 그대로 받아볼 수 있어요.</p>
+              <button type="button" className="d2-deep__cta" onClick={() => onConsult?.()}>무료 상담 신청하기</button>
+            </div>
+          </div>
+          </div>
+        </section>
         </div>
       </details>
     </article>

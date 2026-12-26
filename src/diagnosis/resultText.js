@@ -38,7 +38,7 @@ export function resultText(r, createdAt) {
   if (createdAt || r.createdAt) L.push(`진단일: ${fmtDate(createdAt || r.createdAt)}`)
   L.push('')
   L.push(`총점: ${f.total}점 · ${f.grade}`)
-  if (f.value) L.push(`구조 점수: ${f.value}`)
+  if (r.value && typeof r.value.value === 'number') L.push(`구조 점수: ${r.value.value.toFixed(2)}`)
   L.push('')
   L.push('영역별 점수')
   ;(r.areas || []).forEach((a) => L.push(`- ${a.label} ${a.score} (${a.level})`))
@@ -54,17 +54,8 @@ export function resultText(r, createdAt) {
     L.push('', '보완할 것')
     r.weak.forEach((x) => L.push(`- ${x.text}${x.fix ? ` → ${x.fix}` : ''}`))
   }
-  const plan = r.plan || {}
-  const cols = [['이번 주', plan.now], ['한 달 안', plan.month], ['석 달 계획', plan.quarter]]
-  if (cols.some(([, v]) => v?.length)) {
-    L.push('', '실행 계획')
-    cols.forEach(([t, v]) => {
-      if (!v?.length) return
-      L.push(`${t}`)
-      v.forEach((x) => L.push(`- ${x.fix}`))
-    })
-  }
-  if (f.mineral) L.push('', `미네랄 샵인샵 적합도: ${f.mineral}`)
+  // 상세 리포트(실행 계획 · 미네랄 적합도 · 시장/매출/상품군/구조 점수 계산식)는 잠금 영역이라 복사 글에 넣지 않습니다.
+  L.push('', '상세 리포트는 무료 상담 시 원본으로 제공됩니다.')
   L.push('', '※ 사장님 응답을 바탕으로 한 자가진단이며 참고용입니다. 매출이나 성과를 보장하지 않습니다.')
   return L.join('\n')
 }
