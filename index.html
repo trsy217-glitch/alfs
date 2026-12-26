@@ -23,6 +23,14 @@
     <meta name="twitter:image:alt" content="알프스 ALFS — 팔리는 구조를 만드는 알프스" />
     <meta name="theme-color" content="#1b120b" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // /diagnosis·/diagnosis/* 는 앱 설치(PWA) 팝업 대상이 아니므로 매니페스트 연결을 바로 뗍니다.
+      // (홈·다른 경로는 그대로 두어 PWA 설치를 유지합니다.)
+      if (location.pathname.startsWith('/diagnosis')) {
+        var manifestLink = document.querySelector('link[rel="manifest"]');
+        if (manifestLink) manifestLink.parentNode.removeChild(manifestLink);
+      }
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="ALFS" />
@@ -48,8 +56,8 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
     <script>
-      // 홈 화면 앱(PWA) 서비스워커 — 재고관리 앱(/stock)은 자체 워커(/stock-sw.js)를 씁니다.
-      if ('serviceWorker' in navigator && location.pathname.indexOf('/stock') !== 0) {
+      // 홈 화면 앱(PWA) 서비스워커 — 재고관리 앱(/stock)은 자체 워커(/stock-sw.js), /diagnosis* 는 등록하지 않습니다.
+      if ('serviceWorker' in navigator && location.pathname.indexOf('/stock') !== 0 && !location.pathname.startsWith('/diagnosis')) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('/sw.js').catch(function () {});
         });
