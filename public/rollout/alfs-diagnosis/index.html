@@ -725,7 +725,7 @@ p{word-break:keep-all}
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* GA4 — head 의 gtag config(G-41B0GXRYBB)는 한 번만 부릅니다. 여기서는 이벤트만 보내고,
+  /* GA4 — head 에서 한 번만 config 한 gtag 는 그대로 두고, 여기서는 이벤트만 보냅니다.
      gtag 가 로드되지 않았어도 에러가 나지 않게 감쌉니다. 개인정보는 파라미터로 보내지 않습니다. */
   function gaEvent(name, params){
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch(e){}
